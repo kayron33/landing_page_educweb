@@ -57,6 +57,7 @@
         <a href="#inicio" aria-current="location">Início</a>
         <a href="#aplicativo">O aplicativo</a>
         <a href="#como-funciona">Como funciona</a>
+        <a href="#ia">EducWeb IA</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
       <a href="#baixar" class="download">Baixar app <svg class="ic i-download" aria-hidden="true"><use href="#i-download"/></svg></a>
@@ -196,6 +197,80 @@
         </div>
       </div>
     </section>
+    <section class="assistant" id="ia" aria-labelledby="ai-title">
+      <div class="wrap ai-layout">
+        <div class="ai-heading">
+          <div class="kicker"><i></i>EducWeb IA</div>
+          <h2 id="ai-title">Um assistente para <span>a equipe escolar.</span></h2>
+        </div>
+        <div class="ai-scene" aria-hidden="true" data-feature="recados">
+          <div class="ai-sky">
+            <i class="shine"></i><i class="shine"></i><i class="shine"></i>
+          </div>
+          <div class="ai-robot">
+            <img src="assets/arte/assistente.webp" width="900" height="900" loading="lazy" alt="">
+          </div>
+          <div class="ai-prop ai-message"></div>
+          <div class="ai-prop ai-photo"></div>
+          <div class="ai-prop ai-list"></div>
+          <div class="ai-prop ai-coin"></div>
+        </div>
+        <div class="ai-examples">
+          <div class="ai-options" role="group" aria-label="Escolha um exemplo de inteligência artificial">
+            <button type="button" aria-pressed="true" aria-controls="ai-recados">Recados</button>
+            <button type="button" aria-pressed="false" aria-controls="ai-revisao">Revisão</button>
+            <button type="button" aria-pressed="false" aria-controls="ai-imagens">Imagens</button>
+            <button type="button" aria-pressed="false" aria-controls="ai-matriculas">Matrículas</button>
+            <button type="button" aria-pressed="false" aria-controls="ai-cobrancas">Cobranças</button>
+          </div>
+          <div class="ai-results" aria-live="polite" aria-atomic="true">
+            <article id="ai-recados">
+              <h3>Do título ao recado</h3>
+              <p>Escreva o título e acrescente os detalhes. A IA prepara um rascunho para você editar antes de enviar.</p>
+              <figure>
+                <figcaption>Exemplo · Feira de Ciências, sexta, 14h</figcaption>
+                <blockquote>Olá, famílias! Nesta sexta, às 14h, a turma vai apresentar seus projetos na Feira de Ciências. Esperamos vocês!</blockquote>
+              </figure>
+            </article>
+            <article id="ai-revisao" hidden>
+              <h3>Uma revisão antes de publicar</h3>
+              <p>Confira as correções sugeridas para recados, anúncios e descrições da agenda. Você escolhe quais usar.</p>
+              <figure>
+                <figcaption>Exemplo de correção</figcaption>
+                <blockquote>As famílias <del>está convidada</del> <ins>estão convidadas</ins> para a reunião de amanhã <del>as</del> <ins>às</ins> 18h.</blockquote>
+              </figure>
+            </article>
+            <article id="ai-imagens" hidden>
+              <h3>Uma imagem para o recado</h3>
+              <p>Descreva a cena e confira a imagem gerada. Se quiser, inclua a marca d’água da escola.</p>
+              <figure class="ai-art">
+                <figcaption>Exemplo · Alunos apresentando uma maquete do sistema solar</figcaption>
+                <div>
+                  <img src="assets/arte/feira.webp" width="930" height="465" alt="Duas crianças com uma maquete do sistema solar">
+                  <img src="assets/arte/bosque.webp" width="100" height="100" alt="Marca da escola fictícia">
+                </div>
+              </figure>
+            </article>
+            <article id="ai-matriculas" hidden>
+              <h3>Entenda o que falta na matrícula</h3>
+              <p>Escolha o ano letivo e peça uma explicação. O assistente consulta o cadastro e indica o que a secretaria pode conferir.</p>
+              <figure>
+                <figcaption>Exemplo · Responsável pendente</figcaption>
+                <blockquote>A matrícula está ativa, mas falta vincular um responsável. Abra a ficha do aluno e confira os vínculos da família.</blockquote>
+              </figure>
+            </article>
+            <article id="ai-cobrancas" hidden>
+              <h3>Lembretes para as famílias</h3>
+              <p>A equipe financeira pode pedir uma sugestão de mensagem para uma cobrança, ajustar o texto e revisar a conversa antes de enviar.</p>
+              <figure>
+                <figcaption>Exemplo · Mensalidade em aberto</figcaption>
+                <blockquote>Olá! A mensalidade deste mês ainda aparece em aberto. Se você já pagou, podemos conferir o registro juntos?</blockquote>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="faq" id="duvidas" aria-labelledby="faq-title">
       <div class="wrap support">
         <div class="faq-intro">
@@ -204,6 +279,7 @@
           <a class="help" href="https://kanomecia.com.br/suporte.html" target="_blank" rel="noopener noreferrer">Central de ajuda <svg class="ic i-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
         </div>
         <div class="questions">
+          <details><summary>Como a escola ativa a inteligência artificial?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Em Configurações da escola, abra Assistente de IA. A escola configura as chaves do Gemini para texto e imagem separadamente. Cada pessoa usa os recursos disponíveis para seu perfil e para os módulos habilitados.</p></details>
           <details><summary>Preciso de um convite para entrar?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Para acessar a rotina de um aluno, use a conta vinculada à escola. No primeiro acesso, abra o convite enviado pela equipe e defina sua senha. Se ainda não recebeu, procure a secretaria.</p></details>
           <details><summary>Posso solicitar uma matrícula pelo app?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Sim. Na tela de entrada, escolha “Matricular meu filho”, digite o nome da instituição e selecione a escola. Preencha os dados e envie o pedido para análise da equipe.</p></details>
           <details><summary>Consigo acompanhar mais de um filho?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Sim. Toque no nome do aluno no alto da tela e escolha outro filho vinculado à sua conta. Se um nome estiver faltando, peça à secretaria para conferir o vínculo.</p></details>

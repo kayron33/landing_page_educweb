@@ -157,6 +157,39 @@
   swipe(viewerImage);
   $$('.screenshot img').forEach(img => img.draggable=false);
 
+  const assistant = $('#ia');
+  const scene = $('.ai-scene', assistant);
+  const features = $$('.ai-options button', assistant);
+  const examples = features.map(button => document.getElementById(button.getAttribute('aria-controls')));
+
+  function showExample(selected) {
+    if (!examples[selected].hidden) return;
+    features.forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(index === selected));
+      examples[index].hidden = index !== selected;
+    });
+    scene.dataset.feature = examples[selected].id.slice(3);
+    if (animate()) {
+      gsap.fromTo(examples[selected], {opacity:.4, y:9}, {
+        opacity:1, y:0, duration:.35, overwrite:true, ease:'power2.out'
+      });
+      gsap.fromTo($('.ai-robot img'), {rotation:-5, y:-9}, {
+        rotation:0, y:0, duration:.65, overwrite:true, ease:'back.out(2)'
+      });
+    }
+  }
+  features.forEach((button, index) => {
+    button.addEventListener('click', () => showExample(index));
+    button.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const step = event.key === 'ArrowRight' ? 1 : -1;
+      const next = (index + step + features.length) % features.length;
+      features[next].focus({preventScroll:true});
+      showExample(next);
+    });
+  });
+
   // Os controles continuam funcionando mesmo sem a biblioteca de animação.
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -189,6 +222,14 @@
     gsap.from('.pool',{scale:.72,ease:'none',scrollTrigger:{trigger:'.screens',start:'top bottom',end:'center 60%',scrub:.5}});
     gsap.from('.school',{scale:.82,yPercent:10,ease:'none',scrollTrigger:{trigger:'.campus',start:'top bottom',end:'center 60%',scrub:.6}});
     gsap.fromTo('.school-plane',{xPercent:-62,yPercent:47,rotation:-7},{xPercent:24,yPercent:-13,rotation:22,ease:'none',scrollTrigger:{trigger:journey,start:'top bottom',end:'bottom 35%',scrub:.7}});
+    gsap.from(scene, {
+      rotation:-7, scale:.86, y:38, ease:'none',
+      scrollTrigger:{trigger:assistant, start:'top bottom', end:'center 62%', scrub:.55}
+    });
+    gsap.to('.ai-prop', {
+      yPercent:-9, rotation:5, stagger:.35, repeat:-1, yoyo:true, duration:2.6, ease:'sine.inOut',
+      scrollTrigger:{trigger:assistant, start:'top bottom', end:'bottom top', toggleActions:'play pause resume pause'}
+    });
     gsap.from('.app-tile',{rotationZ:-26,y:40,ease:'none',scrollTrigger:{trigger:'.get',start:'top bottom',end:'center 65%',scrub:.4}});
     gsap.from('.end-a',{x:-50,rotation:10,ease:'none',scrollTrigger:{trigger:'.get',start:'top bottom',end:'center 65%',scrub:.4}});
     gsap.from('.end-b',{x:48,y:65,rotation:-16,ease:'none',scrollTrigger:{trigger:'.get',start:'top bottom',end:'center 65%',scrub:.4}});
@@ -232,6 +273,11 @@
     });
     respond(hero,[follow,...objects]);
     respond(journey,[tilt($('.school'),[['rotationY',8],['rotationX',-6]])]);
+    respond(assistant,[
+      tilt($('.ai-robot'),[['rotationY',10],['rotationX',-8]]),
+      tilt($('.ai-sky'),[['x',-9],['y',-7]]),
+      ...$$('.ai-prop').map((prop,index) => tilt(prop,[['x',13-index*2],['y',8+index*2]]))
+    ]);
     respond($('.get'),[tilt($('.app-tile'),[['rotationY',24],['rotationX',-18,12]])]);
     return ()=>listeners.forEach(off=>off());
   });
