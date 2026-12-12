@@ -1,0 +1,238 @@
+(() => {
+  'use strict';
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileMenu = matchMedia('(max-width: 970px)');
+  const header = $('#top');
+  const menu = $('.menu-button');
+  const links = $$('#navigation a, .pillbar .download');
+  const sections = links.map(link => $(link.hash));
+  const animate = () => !reduced.matches && window.gsap;
+
+  function menuOpen(open) {
+    header.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-label',open ? 'Fechar menu' : 'Abrir menu');
+  }
+  menu.addEventListener('click', () => {
+    const open = !header.classList.contains('open');
+    menuOpen(open);
+    if (open && menu.matches(':focus-visible')) links[0].focus();
+  });
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target) || event.target.closest('a')) menuOpen(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!header.contains(event.target)) menuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && header.classList.contains('open')) {
+      menuOpen(false);
+      menu.focus();
+    }
+  });
+  mobileMenu.addEventListener('change', () => menuOpen(false));
+
+  let active = -1, pending = false;
+  function trackSection() {
+    pending = false;
+    header.classList.toggle('scrolled', window.scrollY > 34);
+    let at = 0;
+    const mark = Math.min(innerHeight * .34, 270);
+    sections.forEach((section,i) => { if (section.getBoundingClientRect().top <= mark) at = i; });
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3) at = sections.length - 1;
+    if (active === at) return;
+    active = at;
+    links.forEach((link,i) => i === active ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+  }
+  function update() {
+    if (!pending) { pending = true; requestAnimationFrame(trackSection); }
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  window.addEventListener('pageshow',update);
+  trackSection();
+
+  // A galeria e o visualizador ampliado compartilham a mesma seleção.
+  const picks = $$('.picker button');
+  const pages = picks.map(button => ({
+    name:button.textContent.trim(), text:button.dataset.info,
+    image:'assets/telas/' + button.dataset.page + '.webp'
+  }));
+  const dialog = $('#zoom');
+  const mainScreen = $('.current');
+  const left = $('.back.left');
+  const right = $('.back.right');
+  const caption = $('.caption');
+  const viewerImage = $('.large img');
+  const wrap = i => (i + pages.length) % pages.length;
+  let current = 0;
+  function select(index, direction) {
+    index = wrap(index);
+    if (current === index) return;
+    direction ??= index > current ? 1 : -1;
+    current = index;
+    const page = pages[index];
+    const alt = 'Tela de ' + page.name + ' do EducWeb';
+    const large = dialog.open;
+    picks.forEach((pick,i) => pick.setAttribute('aria-pressed',String(i === index)));
+    $('.count b').textContent = String(index + 1).padStart(2,'0');
+    $('h3',caption).textContent = page.name;
+    $('p',caption).textContent = page.text;
+    mainScreen.setAttribute('aria-label','Ampliar tela de ' + page.name);
+    const img = $('img',mainScreen);
+    img.alt = viewerImage.alt = alt;
+    img.src = viewerImage.src = page.image;
+    $('img',left).src = pages[wrap(index-1)].image;
+    $('img',right).src = pages[wrap(index+1)].image;
+    $('.large strong').textContent = page.name;
+    if (animate()) {
+      gsap.fromTo(large ? viewerImage : mainScreen,
+        { x: 17 * direction, rotation: 1.6 * direction, scale:.96, opacity:.65 },
+        { x:0,rotation:0,scale:1,opacity:1,ease:'power3.out',duration:.45,overwrite:true });
+      if (!large) {
+        gsap.fromTo([left,right],{scale:.96},{scale:1,ease:'power3.out',duration:.46,overwrite:'auto'});
+        gsap.fromTo(caption,{opacity:.45,y:7},{opacity:1,y:0,duration:.32,overwrite:true});
+      }
+    }
+  }
+  function change(direction) { select(current + direction,direction); }
+  picks.forEach((button,i) => button.addEventListener('click',()=>select(i)));
+  $$('.next,.right').forEach(el => el.addEventListener('click',()=>change(1)));
+  $$('.prev,.left').forEach(el => el.addEventListener('click',()=>change(-1)));
+  for (const region of [$('.tour'),dialog]) {
+    region.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      change(event.key === 'ArrowLeft' ? -1 : 1);
+      if (picks.includes(event.target)) picks[current].focus({preventScroll:true});
+    });
+  }
+
+  // Os atalhos do telefone levam às capturas correspondentes.
+  $('.handset').addEventListener('click',event=>{
+    const tapped=event.target.closest('.shortcuts span, .cover, .notice, .dock span');
+    if (!tapped) { select(0); return; }
+    const dest=tapped.matches('.cover') ? 'agenda' : tapped.matches('.notice') ? 'notas' : tapped.textContent.trim().toLowerCase();
+    const i=picks.findIndex(button=>button.dataset.page===dest);
+    select(i<0?0:i);
+  });
+
+  function openScreen(){
+    dialog.showModal();
+    if (animate()) gsap.fromTo($('.large'),{scale:.93,opacity:.75},{scale:1,opacity:1,duration:.32,overwrite:true,ease:'power3.out'});
+  }
+  [mainScreen,$('.expand')].forEach(el=>el.addEventListener('click',openScreen));
+  $('.close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click', event=>{if(event.target===dialog) dialog.close()});
+
+  function swipe(area) {
+    let start, suppressClick = false;
+    area.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary || event.button !== 0) return;
+      start = [event.clientX,event.clientY];
+      suppressClick = false;
+    });
+    area.addEventListener('pointercancel',()=>{start=null});
+    area.addEventListener('pointerup', event=>{
+      if(!start || !event.isPrimary) return;
+      const dx=event.clientX-start[0],dy=event.clientY-start[1];
+      start=null;
+      if(Math.abs(dx) > 36 && Math.abs(dx)>Math.abs(dy)*1.35) {
+        change(dx>0?-1:1);
+        suppressClick=true;
+      }
+    });
+    area.addEventListener('click',event=>{
+      if(suppressClick && event.detail>0) {
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick=false;
+      }
+    },true);
+  }
+  swipe($('.deck'));
+  swipe(viewerImage);
+  $$('.screenshot img').forEach(img => img.draggable=false);
+
+  // Os controles continuam funcionando mesmo sem a biblioteca de animação.
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const media = gsap.matchMedia();
+  const hero = $('.hero');
+  const journey = $('.steps');
+  const refresh = () => { ScrollTrigger.refresh(); update(); };
+  $$('details').forEach(item=>item.addEventListener('toggle',refresh));
+  document.fonts.ready.then(refresh);
+  media.add('(prefers-reduced-motion: no-preference)',()=>{
+    const floating = $$('.float');
+    gsap.from('.intro > *',{y:23,opacity:0,stagger:.08,duration:.7,ease:'power3.out',clearProps:'opacity,transform'});
+    gsap.from('.stage',{scale:.92,opacity:.1,rotation:-4,y:25,duration:.94,ease:'power3.out',clearProps:'transform,opacity'});
+    gsap.from('.swash svg',{scaleX:0,transformOrigin:'left bottom',delay:.5,duration:.48,ease:'power2.out'});
+    const loops = floating.map((el,i) => gsap.to(el,{
+      yPercent: i % 2 ? 5 : -5, rotation:[4, -3, -5, 3][i],
+      duration:2.5 + .33*i, ease:'sine.inOut', repeat:-1, yoyo:true,
+    }));
+    loops.push(gsap.to('.stage .shine',{scale:.55,opacity:.4,duration:2.2,ease:'sine.inOut',repeat:-1,yoyo:true,stagger:.34}));
+    loops.push(gsap.to('.flight .trail',{strokeDashoffset:-96,duration:7,ease:'none',repeat:-1}));
+    const animateHero = on => loops.forEach(loop=>loop.paused(!on));
+    ScrollTrigger.create({trigger:hero,start:'top bottom',end:'bottom top',onToggle:self=>animateHero(self.isActive)});
+    const linked = {trigger:hero,start:'top top',end:'bottom top',scrub:.7};
+    gsap.to('.handset',{rotationZ:-4,yPercent:10,ease:'none',scrollTrigger:linked});
+    gsap.to('.plane',{yPercent:-89,xPercent:29,ease:'none',scrollTrigger:linked});
+    gsap.to('.bell',{yPercent:44,rotation:-22,ease:'none',scrollTrigger:linked});
+    gsap.to('.books',{yPercent:-53,rotation:17,ease:'none',scrollTrigger:linked});
+    gsap.to('.chat',{yPercent:-65,rotation:18,ease:'none',scrollTrigger:linked});
+    gsap.from('.deck',{y:52,ease:'none',scrollTrigger:{trigger:'.screens',start:'top bottom',end:'center 64%',scrub:.55}});
+    gsap.from('.pool',{scale:.72,ease:'none',scrollTrigger:{trigger:'.screens',start:'top bottom',end:'center 60%',scrub:.5}});
+    gsap.from('.school',{scale:.82,yPercent:10,ease:'none',scrollTrigger:{trigger:'.campus',start:'top bottom',end:'center 60%',scrub:.6}});
+    gsap.fromTo('.school-plane',{xPercent:-62,yPercent:47,rotation:-7},{xPercent:24,yPercent:-13,rotation:22,ease:'none',scrollTrigger:{trigger:journey,start:'top bottom',end:'bottom 35%',scrub:.7}});
+    gsap.from('.app-tile',{rotationZ:-26,y:40,ease:'none',scrollTrigger:{trigger:'.get',start:'top bottom',end:'center 65%',scrub:.4}});
+    gsap.from('.end-a',{x:-50,rotation:10,ease:'none',scrollTrigger:{trigger:'.get',start:'top bottom',end:'center 65%',scrub:.4}});
+    gsap.from('.end-b',{x:48,y:65,rotation:-16,ease:'none',scrollTrigger:{trigger:'.get',start:'top bottom',end:'center 65%',scrub:.4}});
+  });
+
+  // Movimentos independentes do aparelho e de cada plano em resposta ao cursor e ao toque.
+  media.add('(prefers-reduced-motion: no-preference)',()=>{
+    const speed = {duration:.82,ease:'power3.out'};
+    const clamp = gsap.utils.clamp(-1,1);
+    const listeners=[];
+    const tilt = (el,axes) => {
+      const move=axes.map(([prop,factor,base=0])=>{
+        const set=gsap.quickTo(el,prop,speed);
+        return t=>set(base+factor*t);
+      });
+      return (x,y)=>{move[0](x);move[1](y)};
+    };
+    function respond(area,handlers){
+      function reset(){ handlers.forEach(run=>run(0,0)); }
+      function pointer(event) {
+        const r=area.getBoundingClientRect();
+        const x=clamp(2*(event.clientX-r.left)/r.width-1);
+        const y=clamp(2*(event.clientY-r.top)/r.height-1);
+        handlers.forEach(run=>run(x,y));
+      }
+      area.addEventListener('pointermove',pointer,{passive:true});
+      area.addEventListener('pointerdown',pointer,{passive:true});
+      area.addEventListener('pointerleave',reset);
+      area.addEventListener('pointercancel',reset);
+      listeners.push(()=>{
+        area.removeEventListener('pointermove',pointer);
+        area.removeEventListener('pointerdown',pointer);
+        area.removeEventListener('pointerleave',reset);
+        area.removeEventListener('pointercancel',reset);
+      });
+    }
+    const follow=tilt($('.device'),[['rotationY',7,-11],['rotationX',-6,4]]);
+    const objects=$$('[data-depth]').map(obj=>{
+      const factor=Number(obj.dataset.depth);
+      return tilt(obj,[['x',factor*10],['y',factor*8]]);
+    });
+    respond(hero,[follow,...objects]);
+    respond(journey,[tilt($('.school'),[['rotationY',8],['rotationX',-6]])]);
+    respond($('.get'),[tilt($('.app-tile'),[['rotationY',24],['rotationX',-18,12]])]);
+    return ()=>listeners.forEach(off=>off());
+  });
+})();

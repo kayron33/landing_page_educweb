@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#082da5">
+  <title>EducWeb Escolar — Sua escola, sempre perto.</title>
+  <meta name="description" content="Recados, agenda, atividades, notas e muito mais no EducWeb Escolar. Conheça as telas do aplicativo e baixe para iPhone ou Android.">
+  <meta property="og:title" content="EducWeb Escolar — Sua escola, sempre perto.">
+  <meta property="og:description" content="Acompanhe o que acontece na escola pelo celular. Baixe o EducWeb para iPhone ou Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/png" href="./assets/educweb-emblema.png">
+  <link rel="preload" href="./assets/fontes/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/arte/objetos.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./assets/lib/gsap.min.js"></script>
+  <script defer src="./assets/lib/ScrollTrigger.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M15.079 5.999l.239 .012c1.43 .097 3.434 1.013 4.508 2.586a1 1 0 0 1 -.344 1.44c-.05 .028 -.372 .158 -.497 .217a4.15 4.15 0 0 0 -.722 .431c-.614 .461 -.948 1.009 -.942 1.694c.01 .885 .339 1.454 .907 1.846c.208 .143 .436 .253 .666 .33c.126 .043 .426 .116 .444 .122a1 1 0 0 1 .662 .942c0 2.621 -3.04 6.381 -5.286 6.381c-.79 0 -1.272 -.091 -1.983 -.315l-.098 -.031c-.463 -.146 -.702 -.192 -1.133 -.192c-.52 0 -.863 .06 -1.518 .237l-.197 .053c-.575 .153 -.964 .226 -1.5 .248c-2.749 0 -5.285 -5.093 -5.285 -9.072c0 -3.87 1.786 -6.92 5.286 -6.92c.297 0 .598 .045 .909 .128c.403 .107 .774 .26 1.296 .508c.787 .374 .948 .44 1.009 .44h.016c.03 -.003 .128 -.047 1.056 -.457c1.061 -.467 1.864 -.685 2.746 -.616l-.24 -.012z" /> <path d="M14 1a1 1 0 0 1 1 1a3 3 0 0 1 -3 3a1 1 0 0 1 -1 -1a3 3 0 0 1 3 -3z" /></symbol>
+<symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 20h.01" /> <path d="M7 20v-4" /> <path d="M12 20v-8" /> <path d="M17 20V8" /> <path d="M22 4v16" /></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol>
+<symbol id="i-maximize-2" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="m21 3-7 7" /> <path d="m3 21 7-7" /> <path d="M9 21H3v-6" /></symbol>
+<symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol>
+<symbol id="i-chart-no-axes-column" viewBox="0 0 24 24"><path d="M5 21v-6" /> <path d="M12 21V3" /> <path d="M19 21V9" /></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></symbol>
+<symbol id="i-contact" viewBox="0 0 24 24"><path d="M16 2v2" /> <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /> <path d="M8 2v2" /> <circle cx="12" cy="10" r="3" /> <rect x="3" y="3" width="18" height="18" rx="2" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
+</defs></svg>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top" id="top">
+    <div class="pillbar">
+      <a class="brand" href="#inicio" aria-label="EducWeb Escolar, início"><img src="assets/educweb.png" alt="EducWeb Escolar" width="593" height="159"></a>
+      <nav id="navigation" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#aplicativo">O aplicativo</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a href="#baixar" class="download">Baixar app <svg class="ic i-download" aria-hidden="true"><use href="#i-download"/></svg></a>
+      <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navigation"><svg class="ic i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ic i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="intro">
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <div class="intro">
+          <h1 id="intro"><span class="line one">Sua escola,</span>
+            <span class="line two">sempre <span class="swash">perto.<svg viewBox="0 0 266 30" aria-hidden="true" preserveAspectRatio="none"><path d="M3 24 C60 6 178 -3 262 11 C183 6 74 15 3 24Z" fill="currentColor"/><path d="M4 24 Q110 -5 262 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></span>
+          </h1>
+          <p>O EducWeb reúne recados, agenda, notas e atividades em um só app para famílias, alunos e professores.</p>
+          <div class="stores"><a class="store iphone" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/br/app/educweb-escolar/id6840638022" aria-label="Baixar EducWeb Escolar para iPhone na App Store"><span class="badge"><svg class="ic i-apple" aria-hidden="true"><use href="#i-apple"/></svg><span class="store-title"><small>Baixar na</small><b>App Store</b></span></span></a>
+          <a class="store android" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=br.com.educweb.escolar&amp;pcampaignid=web_share" aria-label="Baixar EducWeb Escolar para Android no Google Play"><span class="badge"><svg class="play" viewBox="0 0 32 36" aria-hidden="true"><path fill="#00d5ff" d="M2 1.4C1 2 1 3 1 4v28c0 1 .3 2 1.1 2.7L19.4 18Z"/><path fill="#fabc04" d="M19 18l5-5 6 3.4c1.5 1 1.5 2.5 0 3.4l-6.3 3.6Z"/><path fill="#ea4335" d="M2 34.6L19 17.7l5.2 5.4L5.3 34.6c-1.3.7-2.1.8-3.3 0Z"/><path fill="#34a853" d="M2 1.4C3 .6 4 1 5.2 1.6L24.1 13 19 18Z"/></svg><span class="store-title"><small>Disponível no</small><b>Google Play</b></span></span></a></div>
+        </div>
+        <div class="scene" id="scene" aria-label="Prévia ilustrativa da tela inicial do EducWeb" role="group">
+          <div class="stage">
+            <div class="halo"></div>
+            <svg class="flight" viewBox="0 0 700 700" fill="none" aria-hidden="true" overflow="visible">
+              <path class="trail" d="M-25 554 C110 689 303 666 473 522 C664 359 730 257 659 231 C576 201 552 339 614 325 C661 314 648 232 651 148"/>
+            </svg>
+            <i class="orb o1" data-depth=".45"></i><i class="orb o2" data-depth="1.15"></i><i class="orb o3" data-depth=".75"></i>
+            <i class="shine a"></i><i class="shine b"></i><i class="shine c"></i><i class="shine d"></i>
+            <div class="fly bell" data-depth="1.3"><div class="float"><div class="obj obj-bell"></div></div></div>
+            <div class="fly plane" data-depth="1.6"><div class="float"><div class="obj obj-plane"></div></div></div>
+            <a class="handset" href="#aplicativo" aria-label="Explorar as telas do EducWeb">
+              <div class="device">
+                <div class="metal"></div><i class="key k1"></i><i class="key k2"></i><i class="key k3"></i><i class="key k4"></i>
+                <div class="glass">
+                  <div class="display" aria-hidden="true">
+                    <div class="status"><b>9:41</b><em></em><span><svg class="ic i-signal" aria-hidden="true"><use href="#i-signal"/></svg><svg class="ic i-wifi" aria-hidden="true"><use href="#i-wifi"/></svg><i class="battery"></i></span></div>
+                    <div class="apphead"><img src="assets/educweb.png" width="593" height="159" alt=""><span><svg class="ic i-bell" aria-hidden="true"><use href="#i-bell"/></svg><i>3</i></span></div>
+                    <div class="student">
+                      <img alt="" width="40" height="40" src="assets/arte/bosque.webp"><b>Escola<br>Bosque</b>
+                      <i>CN</i><div><b>Clara Nogueira</b><small>5º ano A · Tarde</small></div><svg class="ic i-chevron-down" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                    </div>
+                    <div class="inside">
+                      <h3>Bom dia, Camila!</h3>
+                      <h4>Comunicados</h4>
+                      <div class="cover">
+                        <img alt="" width="930" height="465" src="assets/arte/feira.webp" fetchpriority="high">
+                        <strong>Feira de Ciências</strong>
+                        <span>Ver compromisso <svg class="ic i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+                      </div>
+                      <div class="dots"><i></i><i></i><i></i></div>
+                      <h4>Acesso rápido</h4>
+                      <div class="shortcuts"><span><svg class="ic i-megaphone" aria-hidden="true"><use href="#i-megaphone"/></svg>Recados</span><span><svg class="ic i-calendar-days" aria-hidden="true"><use href="#i-calendar-days"/></svg>Agenda</span><span><svg class="ic i-book-open" aria-hidden="true"><use href="#i-book-open"/></svg>Atividades</span></div>
+                      <h4>Novidades</h4>
+                      <div class="notice"><i><svg class="ic i-clipboard-check" aria-hidden="true"><use href="#i-clipboard-check"/></svg></i><div><b>Notas publicadas</b><small>Ciências · 4º bimestre</small></div><svg class="ic i-chevron-right" aria-hidden="true"><use href="#i-chevron-right"/></svg></div>
+                    </div>
+                    <div class="dock">
+                      <span><svg class="ic i-house" aria-hidden="true"><use href="#i-house"/></svg>Início</span><span><svg class="ic i-calendar" aria-hidden="true"><use href="#i-calendar"/></svg>Agenda</span><span><svg class="ic i-megaphone" aria-hidden="true"><use href="#i-megaphone"/></svg>Recados</span><span><svg class="ic i-layout-grid" aria-hidden="true"><use href="#i-layout-grid"/></svg>Mais</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="fly chat" data-depth="1.7"><div class="float"><div class="obj obj-chat"></div></div></div>
+            <div class="fly books" data-depth="1.1"><div class="float"><div class="obj obj-books"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <a href="#aplicativo" aria-label="Conhecer as telas do aplicativo" class="more"><svg class="ic i-arrow-down" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <svg viewBox="0 0 1440 130" class="wave" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5f8ff" d="M0 51Q353 157 753 90C1033 42 1218 -12 1440 47V130H0Z"/></svg>
+    </section>
+    <section class="showcase" id="aplicativo" aria-labelledby="app-title">
+      <div class="wrap tour">
+        <div class="tour-intro">
+          <div class="kicker"><i></i>Telas do aplicativo</div>
+          <h2 id="app-title">Por dentro do <span>EducWeb.</span></h2>
+        </div>
+        <div class="screens" aria-roledescription="carrossel" role="group" aria-label="Telas do EducWeb">
+          <div class="pool"></div>
+          <div class="deck">
+            <button type="button" class="screenshot back left" aria-label="Ir para a tela anterior" tabindex="-1">
+              <img alt="" src="assets/telas/professores.webp" width="780" height="1688" loading="lazy">
+            </button>
+            <button type="button" class="screenshot back right" aria-label="Ir para a próxima tela" tabindex="-1">
+              <img alt="" src="assets/telas/agenda.webp" width="780" height="1688" loading="lazy">
+            </button>
+            <button type="button" class="screenshot current" aria-label="Ampliar tela de Recados" aria-haspopup="dialog">
+              <img alt="Tela de Recados do EducWeb" src="assets/telas/recados.webp" width="780" height="1688" draggable="false" loading="lazy">
+            </button>
+          </div>
+          <button class="expand" type="button" aria-label="Ver tela ampliada" aria-haspopup="dialog"><svg class="ic i-maximize-2" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
+        </div>
+        <div class="tour-body">
+          <div class="picker" role="group" aria-label="Escolher uma tela"><button type="button" aria-pressed="true" data-page="recados" data-info="Leia o recado da turma e confirme o recebimento. O professor vê quem já leu a mensagem."><svg class="ic i-megaphone" aria-hidden="true"><use href="#i-megaphone"/></svg>Recados</button>
+            <button type="button" aria-pressed="false" data-page="agenda" data-info="Veja a data, o horário e o local da feira de ciências ou da reunião de pais. Confirme sua presença pelo aplicativo."><svg class="ic i-calendar-days" aria-hidden="true"><use href="#i-calendar-days"/></svg>Agenda</button>
+            <button type="button" aria-pressed="false" data-page="atividades" data-info="Encontre a tarefa da turma, as orientações do professor e a data de entrega no mesmo lugar."><svg class="ic i-book-open" aria-hidden="true"><use href="#i-book-open"/></svg>Atividades</button>
+            <button type="button" aria-pressed="false" data-page="diario" data-info="Acompanhe o que aconteceu na sala de aula e veja o que o aluno precisa fazer em casa."><svg class="ic i-notebook-pen" aria-hidden="true"><use href="#i-notebook-pen"/></svg>Diário</button>
+            <button type="button" aria-pressed="false" data-page="notas" data-info="Escolha o bimestre para consultar as notas por disciplina, as faltas e a frequência do aluno."><svg class="ic i-chart-no-axes-column" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg>Notas e faltas</button>
+            <button type="button" aria-pressed="false" data-page="cardapio" data-info="Veja o almoço e o lanche de cada dia. Consulte também a próxima semana quando a escola publicar o cardápio."><svg class="ic i-utensils" aria-hidden="true"><use href="#i-utensils"/></svg>Cardápio</button>
+            <button type="button" aria-pressed="false" data-page="carteirinha" data-info="Abra a identificação do aluno, confira a validade e baixe a carteirinha no celular."><svg class="ic i-contact" aria-hidden="true"><use href="#i-contact"/></svg>Carteirinha</button>
+            <button type="button" aria-pressed="false" data-page="professores" data-info="Na área do professor, escolha uma turma para fazer a chamada, enviar recados e acompanhar as leituras."><svg class="ic i-graduation-cap" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Professores</button></div>
+          <div class="caption" aria-live="polite" aria-atomic="true">
+            <h3>Recados</h3>
+            <p>Leia o recado da turma e confirme o recebimento. O professor vê quem já leu a mensagem.</p>
+          </div>
+          <div class="pager">
+            <button class="round prev" type="button" aria-label="Tela anterior"><svg class="ic i-arrow-left" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <span class="count"><b>01</b> / 08</span>
+            <button class="round next" type="button" aria-label="Próxima tela"><svg class="ic i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="steps" id="como-funciona" aria-labelledby="how-title">
+      <div class="wrap split">
+        <div class="how">
+          <div class="kicker"><i></i>Como funciona</div>
+          <h2 id="how-title">Da escola até <span>a sua casa.</span></h2>
+          <div class="journey">
+            <details open name="journey">
+              <summary><span>01</span>A escola convida <svg class="ic i-chevron-down" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <p>A equipe cadastra a turma e envia um convite individual. Abra o link recebido e crie sua senha de acesso.</p>
+            </details>
+            <details name="journey">
+              <summary><span>02</span>O professor compartilha <svg class="ic i-chevron-down" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <p>O professor escolhe a turma, publica uma atividade e informa a data de entrega. Também pode enviar um recado individual.</p>
+            </details>
+            <details name="journey">
+              <summary><span>03</span>A família acompanha <svg class="ic i-chevron-down" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+              <p>Ao entrar no app, selecione o aluno para ver as novidades. Confira os prazos, confirme a leitura dos recados e converse com a equipe.</p>
+            </details>
+          </div>
+        </div>
+        <div class="campus" aria-hidden="true">
+          <div class="school-light"></div>
+          <i class="shine a"></i><i class="shine b"></i><i class="shine c"></i>
+          <div class="school"><img alt="" src="assets/arte/escola.webp" width="1100" height="1100" loading="lazy"></div>
+          <div class="school-plane"><div class="obj obj-plane"></div></div>
+          <svg viewBox="0 0 550 550" fill="none" aria-hidden="true"><path class="trail" d="M236 140C396 15 386 142 352 124S380 52 448 78"/></svg>
+        </div>
+      </div>
+    </section>
+    <section class="faq" id="duvidas" aria-labelledby="faq-title">
+      <div class="wrap support">
+        <div class="faq-intro">
+          <div class="kicker"><i></i>Dúvidas frequentes</div>
+          <h2 id="faq-title">Antes de <span>começar.</span></h2>
+          <a class="help" href="https://kanomecia.com.br/suporte.html" target="_blank" rel="noopener noreferrer">Central de ajuda <svg class="ic i-arrow-up-right" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+        <div class="questions">
+          <details><summary>Preciso de um convite para entrar?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Para acessar a rotina de um aluno, use a conta vinculada à escola. No primeiro acesso, abra o convite enviado pela equipe e defina sua senha. Se ainda não recebeu, procure a secretaria.</p></details>
+          <details><summary>Posso solicitar uma matrícula pelo app?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Sim. Na tela de entrada, escolha “Matricular meu filho”, digite o nome da instituição e selecione a escola. Preencha os dados e envie o pedido para análise da equipe.</p></details>
+          <details><summary>Consigo acompanhar mais de um filho?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Sim. Toque no nome do aluno no alto da tela e escolha outro filho vinculado à sua conta. Se um nome estiver faltando, peça à secretaria para conferir o vínculo.</p></details>
+          <details><summary>Como confirmo que li um recado?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Abra Recados e procure a mensagem que aguarda confirmação. Toque em “Ler e confirmar” e confirme o recebimento após a leitura.</p></details>
+          <details><summary>O aplicativo está disponível para quais celulares?<span><svg class="ic i-plus" aria-hidden="true"><use href="#i-plus"/></svg></span></summary><p>Você pode baixar o EducWeb Escolar no iPhone pela App Store e no Android pelo Google Play. <a href="#baixar">Escolha a loja do seu celular</a>.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="get" id="baixar" aria-labelledby="download-title">
+      <div class="final-cta wrap">
+        <div class="app-tile" aria-hidden="true"><img src="assets/educweb-emblema.png" width="384" height="384" alt=""></div>
+        <h2 id="download-title">Leve a escola <span>com você.</span></h2>
+        <p>Baixe o EducWeb Escolar e entre com o acesso da sua escola.</p>
+        <div class="stores with-qr"><a class="store iphone" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/br/app/educweb-escolar/id6840638022" aria-label="Baixar EducWeb Escolar para iPhone na App Store"><img class="qr" loading="lazy" width="135" height="135" alt="" src="./assets/iphone.svg"><span class="badge"><svg class="ic i-apple" aria-hidden="true"><use href="#i-apple"/></svg><span class="store-title"><small>Baixar na</small><b>App Store</b></span></span></a>
+          <a class="store android" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=br.com.educweb.escolar&amp;pcampaignid=web_share" aria-label="Baixar EducWeb Escolar para Android no Google Play"><img class="qr" loading="lazy" width="135" height="135" alt="" src="./assets/android.svg"><span class="badge"><svg class="play" viewBox="0 0 32 36" aria-hidden="true"><path fill="#00d5ff" d="M2 1.4C1 2 1 3 1 4v28c0 1 .3 2 1.1 2.7L19.4 18Z"/><path fill="#fabc04" d="M19 18l5-5 6 3.4c1.5 1 1.5 2.5 0 3.4l-6.3 3.6Z"/><path fill="#ea4335" d="M2 34.6L19 17.7l5.2 5.4L5.3 34.6c-1.3.7-2.1.8-3.3 0Z"/><path fill="#34a853" d="M2 1.4C3 .6 4 1 5.2 1.6L24.1 13 19 18Z"/></svg><span class="store-title"><small>Disponível no</small><b>Google Play</b></span></span></a></div>
+        <div class="final-deco end-a" aria-hidden="true"><div class="obj obj-chat"></div></div>
+        <div class="final-deco end-b" aria-hidden="true"><div class="obj obj-bell"></div></div>
+        <i class="shine a"></i><i class="shine b"></i>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#inicio"><img src="assets/educweb.png" width="593" height="159" alt="EducWeb Escolar, ir ao início"></a>
+      <small>© 2026 EducWeb Escolar</small>
+      <a href="https://kanomecia.com.br/privacidade.html" target="_blank" rel="noopener noreferrer">Privacidade</a>
+      <a href="https://kanomecia.com.br/suporte.html" target="_blank" rel="noopener noreferrer">Suporte</a>
+      <a class="round" href="#inicio" aria-label="Voltar ao início"><svg class="ic i-arrow-up" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </footer>
+  <dialog aria-label="Telas ampliadas do EducWeb" id="zoom">
+    <div class="large">
+      <button type="button" class="round close" aria-label="Fechar visualização" autofocus><svg class="ic i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <img src="assets/telas/recados.webp" width="780" height="1688" alt="Tela de Recados do EducWeb" loading="lazy" draggable="false">
+      <div class="pager">
+        <button type="button" class="round prev" aria-label="Tela anterior"><svg class="ic i-arrow-left" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <strong aria-live="polite">Recados</strong>
+        <button type="button" class="round next" aria-label="Próxima tela"><svg class="ic i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
