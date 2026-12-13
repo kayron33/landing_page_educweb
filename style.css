@@ -38,9 +38,9 @@ h1,h2,h3,h4,.kicker,.download,summary,.picker {font-family:Jakarta,Inter,Arial,s
 #navigation a:hover,#navigation a[aria-current]{color:white}
 #navigation a[aria-current]:after,#navigation a:hover:after {transform:scaleX(1)}
 .download,.menu-button,.more,.round,.expand,.help {display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.download{background:white;height:50px;padding:0 24px;color:#0d359d;border-radius:100px;font-size:15.5px;font-weight:800;letter-spacing:-.025em;transition:background .25s,transform .25s,box-shadow .25s}
+.download{border:1px solid #ffffff70;height:50px;padding:0 24px;color:white;border-radius:100px;font-size:15.5px;font-weight:700;letter-spacing:-.025em;transition:background .25s,transform .25s}
 .download .ic{stroke-width:2.25;width:18px;height:18px}
-.download:hover{background:#e1f8ff;box-shadow:0 3px 18px #001b6040;transform:translateY(-2px)}
+.download:hover{background:#ffffff20;transform:translateY(-2px)}
 .menu-button{display:none}
 
 /* Capa */
@@ -76,12 +76,18 @@ h1{font-weight:780;font-size:clamp(54px,5.94vw,91px);line-height:1.07;letter-spa
 
 /* Apresentação para as escolas */
 .film-actions,.schedule-demo,.film-demo{display:flex;align-items:center}
-.film-actions{gap:clamp(16px,1.6vw,27px);flex-wrap:wrap;margin:0 0 27px;font:700 clamp(14px,1.13vw,18px)/1.25 Jakarta,Inter,sans-serif;letter-spacing:-.024em}
+.film-actions{margin-bottom:10px}
 .schedule-demo,.film-demo{min-height:46px;justify-content:center;gap:9px;border-radius:99px;transition:background .2s,color .2s}
 
-.schedule-demo{color:#97f4ff}
-
-.schedule-demo:hover{color:white}
+.schedule-demo{background:var(--ice);color:#062779;min-height:56px;padding:14px 28px;font:800 clamp(17px,1.35vw,21px)/1.3 Jakarta,Inter,sans-serif;letter-spacing:-.024em;box-shadow:0 10px 24px #03175738}
+.schedule-demo .ic{width:1.45em;height:1.45em}
+.schedule-demo:hover{background:white}
+.intro .stores{gap:24px}
+.intro .badge{min-width:0;min-height:44px;background:none;box-shadow:none;padding:0 2px;gap:7px;color:#edf6ff;font-size:15px}
+.intro .badge .i-apple{width:24px;height:24px;margin:0}
+.intro .play{width:17px;height:20px}
+.intro .store-title b{font-size:1em;font-weight:600;letter-spacing:-.02em}
+.intro .store:hover{box-shadow:none;transform:none;text-decoration:underline;text-underline-offset:4px}
 .film-section{display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(18px,2vw,30px);margin-top:clamp(32px,4vw,70px);max-width:1080px;max-width:clamp(540px,calc((100svh - 224px)*16/9),1080px)}
 .film-section h2{font-size:clamp(32px,3.4vw,52px)}
 .film-demo{background:var(--cobalt);padding:12px 22px;font:750 16px Jakarta,sans-serif;letter-spacing:-.02em;color:white}
@@ -104,13 +110,10 @@ h1{font-weight:780;font-size:clamp(54px,5.94vw,91px);line-height:1.07;letter-spa
   .film-section{max-width:calc((100svh - 120px)*16/9)}
   .film-section h2{font-size:clamp(24px,3.6vw,32px)}
 }
-@media(max-width:1050px){.film-actions{gap:12px;font-size:14px}}
-@media(max-width:770px){.film-actions{justify-content:center;margin-bottom:20px;gap:14px 18px}}
+@media(max-width:770px){.film-actions{justify-content:center}}
 @media(max-width:455px){
-  .film-actions{font-size:13px;gap:5px 11px}
-  .schedule-demo{gap:5px}
-  
-  
+  .schedule-demo{width:min(100%,302px);padding-inline:12px}
+  .intro .badge{font-size:14px}
 }
 .more{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(55px,7.7vh,84px);color:white;border:1px solid #ffffff6b;background:#ffffff0b;border-radius:50%;width:46px;height:46px;z-index:3;transition:background .2s,margin-bottom .25s}
 .more:hover {background:#ffffff30;margin-bottom:-4px}
@@ -779,7 +782,7 @@ footer{background:#061845;color:#eef4ff;font-size:15px}
 .permit-stories li:not(:last-child):after{content:"";position:absolute;left:8px;width:2px;top:24px;bottom:-4px;background:#aec9fa}
 
 /* Comparação e contato */
-.difference{text-align:center;padding:clamp(74px,8vw,122px) 0;border-bottom:1px solid #dae6ff}
+.difference{text-align:center;padding-top:clamp(62px,7vw,106px)}
 .difference .kicker{justify-content:center}
 .difference table{margin:38px auto 30px;text-align:left;width:100%;max-width:1000px;table-layout:fixed;border-spacing:0;background:white;box-shadow:0 13px 42px -14px #20499124;border-radius:28px;overflow:hidden}
 .difference td,.difference th{padding:20px clamp(18px,2.6vw,42px);color:var(--body);font-size:clamp(16px,1.28vw,19px);text-wrap:pretty}

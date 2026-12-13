@@ -12,7 +12,7 @@
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" type="image/png" href="./assets/educweb-emblema.png">
   <link rel="preload" href="./assets/arte/objetos.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <script defer src="./assets/lib/gsap.min.js"></script>
   <script defer src="./assets/lib/ScrollTrigger.min.js"></script>
   <script defer src="./app.js?v=6"></script>
@@ -73,15 +73,15 @@
           <h1 id="intro"><span class="line one">Sua escola,</span>
             <span class="line two">sempre <span class="swash">perto.<svg viewBox="0 0 266 30" aria-hidden="true" preserveAspectRatio="none"><path d="M3 24 C60 6 178 -3 262 11 C183 6 74 15 3 24Z" fill="currentColor"/><path d="M4 24 Q110 -5 262 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></span>
           </h1>
-          <p>Recados com IA, agenda, notas e atividades em um só aplicativo para a equipe escolar e as famílias.</p>
+          <p>Organize matrículas, acompanhe mensalidades e saiba quem leu cada recado. Tudo em um só aplicativo para sua escola.</p>
           <div class="film-actions">
             <a class="schedule-demo" href="https://wa.me/5519996930154?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20EducWeb%20Escolar%20para%20minha%20escola." target="_blank" rel="noopener noreferrer" aria-label="Agendar demonstração pelo WhatsApp">
+              <svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Agendar demonstração
-              <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
             </a>
           </div>
-          <div class="stores"><a class="store iphone" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/br/app/educweb-escolar/id6840638022" aria-label="Baixar EducWeb Escolar para iPhone na App Store"><span class="badge"><svg class="ic i-apple" aria-hidden="true"><use href="#i-apple"/></svg><span class="store-title"><small>Baixar na</small><b>App Store</b></span></span></a>
-          <a class="store android" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=br.com.educweb.escolar&amp;pcampaignid=web_share" aria-label="Baixar EducWeb Escolar para Android no Google Play"><span class="badge"><svg class="play" viewBox="0 0 32 36" aria-hidden="true"><path fill="#00d5ff" d="M2 1.4C1 2 1 3 1 4v28c0 1 .3 2 1.1 2.7L19.4 18Z"/><path fill="#fabc04" d="M19 18l5-5 6 3.4c1.5 1 1.5 2.5 0 3.4l-6.3 3.6Z"/><path fill="#ea4335" d="M2 34.6L19 17.7l5.2 5.4L5.3 34.6c-1.3.7-2.1.8-3.3 0Z"/><path fill="#34a853" d="M2 1.4C3 .6 4 1 5.2 1.6L24.1 13 19 18Z"/></svg><span class="store-title"><small>Disponível no</small><b>Google Play</b></span></span></a></div>
+          <div class="stores"><a class="store iphone" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/br/app/educweb-escolar/id6840638022" aria-label="Baixar EducWeb Escolar para iPhone na App Store"><span class="badge"><svg class="ic i-apple" aria-hidden="true"><use href="#i-apple"/></svg><span class="store-title"><b>App Store</b></span></span></a>
+          <a class="store android" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=br.com.educweb.escolar&amp;pcampaignid=web_share" aria-label="Baixar EducWeb Escolar para Android no Google Play"><span class="badge"><svg class="play" viewBox="0 0 32 36" aria-hidden="true"><path fill="#00d5ff" d="M2 1.4C1 2 1 3 1 4v28c0 1 .3 2 1.1 2.7L19.4 18Z"/><path fill="#fabc04" d="M19 18l5-5 6 3.4c1.5 1 1.5 2.5 0 3.4l-6.3 3.6Z"/><path fill="#ea4335" d="M2 34.6L19 17.7l5.2 5.4L5.3 34.6c-1.3.7-2.1.8-3.3 0Z"/><path fill="#34a853" d="M2 1.4C3 .6 4 1 5.2 1.6L24.1 13 19 18Z"/></svg><span class="store-title"><b>Google Play</b></span></span></a></div>
         </div>
         <div class="scene" id="scene" aria-label="Prévia ilustrativa da tela inicial do EducWeb" role="group">
           <div class="stage">
@@ -149,6 +149,20 @@
       <a class="film-demo" target="_blank" rel="noopener noreferrer" aria-label="Agendar demonstração pelo WhatsApp">
         Agendar demonstração <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
       </a>
+    </section>
+    <section class="wrap difference" aria-labelledby="difference-title">
+      <div class="kicker"><i></i>Antes e depois</div>
+      <h2 id="difference-title">O que muda <span>na rotina?</span></h2>
+      <table aria-labelledby="difference-title">
+        <thead><tr><th scope="col">Antes</th><th scope="col">Com o EducWeb</th></tr></thead>
+        <tbody>
+          <tr><td>Procurar respostas no grupo da turma.</td><td>Ver quem confirmou a leitura do recado.</td></tr>
+          <tr><td>Digitar os dados de cada ficha em papel.</td><td>Revisar os dados enviados pela família e aprovar a matrícula.</td></tr>
+          <tr><td>Conferir vencimentos em várias planilhas.</td><td>Consultar parcelas pagas e pendentes no mesmo painel.</td></tr>
+          <tr><td>Confirmar uma saída antecipada por telefone.</td><td>Consultar a autorização e registrar a hora da saída.</td></tr>
+        </tbody>
+      </table>
+      <a class="compare-demo" target="_blank" rel="noopener noreferrer">Agendar demonstração <svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
     </section>
     <section class="payments wrap" id="pagamentos" aria-labelledby="payments-title">
       <div class="payments-copy">
@@ -397,20 +411,6 @@
         </div>
       </section>
     </div>
-    <section class="wrap difference" aria-labelledby="difference-title">
-      <div class="kicker"><i></i>Antes e depois</div>
-      <h2 id="difference-title">O que muda <span>na rotina?</span></h2>
-      <table aria-labelledby="difference-title">
-        <thead><tr><th scope="col">Antes</th><th scope="col">Com o EducWeb</th></tr></thead>
-        <tbody>
-          <tr><td>Procurar respostas no grupo da turma.</td><td>Ver quem confirmou a leitura do recado.</td></tr>
-          <tr><td>Digitar os dados de cada ficha em papel.</td><td>Revisar os dados enviados pela família e aprovar a matrícula.</td></tr>
-          <tr><td>Conferir vencimentos em várias planilhas.</td><td>Consultar parcelas pagas e pendentes no mesmo painel.</td></tr>
-          <tr><td>Confirmar uma saída antecipada por telefone.</td><td>Consultar a autorização e registrar a hora da saída.</td></tr>
-        </tbody>
-      </table>
-      <a class="compare-demo" target="_blank" rel="noopener noreferrer">Agendar demonstração <svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
-    </section>
     <section class="faq" id="duvidas" aria-labelledby="faq-title">
       <div class="wrap support">
         <div class="faq-intro">
