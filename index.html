@@ -12,13 +12,14 @@
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" type="image/png" href="./assets/educweb-emblema.png">
   <link rel="preload" href="./assets/arte/objetos.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=6">
   <script defer src="./assets/lib/gsap.min.js"></script>
   <script defer src="./assets/lib/ScrollTrigger.min.js"></script>
-  <script defer src="./app.js?v=5"></script>
+  <script defer src="./app.js?v=6"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-whatsapp" viewBox="0 0 32 32"><path d="M5.1 23A13 13 0 1 1 10 27.6L3 29.5Z" stroke-width="2.4"/><path stroke="none" fill="currentColor" d="M11.2 8.6c-1 0-2.6 1.7-2.6 3.6 0 3.9 6.1 10.8 11.6 10.8 2.3 0 3.9-1.6 3.9-3.3 0-.6-.2-.8-.9-1.1l-3-1.5c-.5-.3-.9-.2-1.2.2l-1.4 1.6c-2.2-.8-4.2-2.6-5.3-4.7l1.2-1.5c.3-.4.3-.7.1-1.2L12.5 9c-.2-.4-.6-.4-1.3-.4Z"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
@@ -55,8 +56,9 @@
       <nav id="navigation" aria-label="Principal">
         <a href="#inicio" aria-current="location">Início</a>
         <a href="#aplicativo">O aplicativo</a>
-        <a href="#como-funciona">Como funciona</a>
+        <a href="#como-funciona">Matrículas</a>
         <a href="#ia">EducWeb IA</a>
+        <a href="#financeiro">Gestão</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
       <a href="#baixar" class="download">Baixar app <svg class="ic i-download" aria-hidden="true"><use href="#i-download"/></svg></a>
@@ -167,67 +169,80 @@
     <section class="showcase" id="aplicativo" aria-labelledby="app-title">
       <div class="wrap tour">
         <div class="tour-intro">
-          <div class="kicker"><i></i>Telas do aplicativo</div>
-          <h2 id="app-title">Por dentro do <span>EducWeb.</span></h2>
+          <div class="kicker"><i></i>Explore por perfil</div>
+          <h2 id="app-title">Um aplicativo <span>para cada perfil.</span></h2>
+          <div class="picker" role="group" aria-label="Escolha um perfil">
+            <button type="button" data-role="diretor" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg>Diretor</button>
+            <button type="button" data-role="secretaria" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-check"/></svg>Secretaria</button>
+            <button type="button" data-role="professor" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Professor</button>
+            <button type="button" data-role="familia" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Responsável</button>
+            <button type="button" data-role="aluno" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Aluno</button>
+          </div>
         </div>
         <div class="screens" aria-roledescription="carrossel" role="group" aria-label="Telas do EducWeb">
           <div class="pool"></div>
           <div class="deck">
             <button type="button" class="screenshot back left" aria-label="Ir para a tela anterior" tabindex="-1">
-              <img alt="" src="assets/telas/professores.webp" width="780" height="1688" loading="lazy">
+              <img alt="" src="assets/telas/carteirinha.webp" width="780" height="1688" loading="lazy">
             </button>
             <button type="button" class="screenshot back right" aria-label="Ir para a próxima tela" tabindex="-1">
-              <img alt="" src="assets/telas/agenda.webp" width="780" height="1688" loading="lazy">
+              <img alt="" src="assets/telas/secretaria.png" width="780" height="1688" loading="lazy">
             </button>
-            <button type="button" class="screenshot current" aria-label="Ampliar tela de Recados" aria-haspopup="dialog">
-              <img alt="Tela de Recados do EducWeb" src="assets/telas/recados.webp" width="780" height="1688" draggable="false" loading="lazy">
+            <button type="button" class="screenshot current" aria-label="Ampliar tela de Mensalidades" aria-haspopup="dialog">
+              <img alt="Tela de Mensalidades do EducWeb" src="assets/telas/financeiro.png" width="780" height="1688" draggable="false" loading="lazy">
             </button>
           </div>
           <button class="expand" type="button" aria-label="Ver tela ampliada" aria-haspopup="dialog"><svg class="ic i-maximize-2" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
         </div>
         <div class="tour-body">
-          <div class="picker" role="group" aria-label="Escolher uma tela"><button type="button" aria-pressed="true" data-page="recados" data-info="Leia o recado da turma e confirme o recebimento. O professor vê quem já leu a mensagem."><svg class="ic i-megaphone" aria-hidden="true"><use href="#i-megaphone"/></svg>Recados</button>
-            <button type="button" aria-pressed="false" data-page="agenda" data-info="Veja a data, o horário e o local da feira de ciências ou da reunião de pais. Confirme sua presença pelo aplicativo."><svg class="ic i-calendar-days" aria-hidden="true"><use href="#i-calendar-days"/></svg>Agenda</button>
-            <button type="button" aria-pressed="false" data-page="atividades" data-info="Encontre a tarefa da turma, as orientações do professor e a data de entrega no mesmo lugar."><svg class="ic i-book-open" aria-hidden="true"><use href="#i-book-open"/></svg>Atividades</button>
-            <button type="button" aria-pressed="false" data-page="diario" data-info="Acompanhe o que aconteceu na sala de aula e veja o que o aluno precisa fazer em casa."><svg class="ic i-notebook-pen" aria-hidden="true"><use href="#i-notebook-pen"/></svg>Diário</button>
-            <button type="button" aria-pressed="false" data-page="notas" data-info="Escolha o bimestre para consultar as notas por disciplina, as faltas e a frequência do aluno."><svg class="ic i-chart-no-axes-column" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg>Notas e faltas</button>
-            <button type="button" aria-pressed="false" data-page="cardapio" data-info="Veja o almoço e o lanche de cada dia. Consulte também a próxima semana quando a escola publicar o cardápio."><svg class="ic i-utensils" aria-hidden="true"><use href="#i-utensils"/></svg>Cardápio</button>
-            <button type="button" aria-pressed="false" data-page="carteirinha" data-info="Abra a identificação do aluno, confira a validade e baixe a carteirinha no celular."><svg class="ic i-contact" aria-hidden="true"><use href="#i-contact"/></svg>Carteirinha</button>
-            <button type="button" aria-pressed="false" data-page="professores" data-info="Na área do professor, escolha uma turma para fazer a chamada, enviar recados e acompanhar as leituras."><svg class="ic i-graduation-cap" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Professores</button></div>
           <div class="caption" aria-live="polite" aria-atomic="true">
-            <h3>Recados</h3>
-            <p>Leia o recado da turma e confirme o recebimento. O professor vê quem já leu a mensagem.</p>
+            <h3>Mensalidades</h3>
+            <p>A direção confere as mensalidades recebidas e em aberto, acompanha os indicadores da escola e define os acessos da equipe.</p>
           </div>
           <div class="pager">
-            <button class="round prev" type="button" aria-label="Tela anterior"><svg class="ic i-arrow-left" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-            <span class="count"><b>01</b> / 08</span>
+            <button class="round prev" type="button" aria-label="Tela anterior"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <select class="view-options" aria-label="Escolha uma tela do aplicativo">
+              <option value="financeiro.png" data-role="diretor" data-info="A direção confere as mensalidades recebidas e em aberto, acompanha os indicadores da escola e define os acessos da equipe.">Mensalidades</option>
+              <option value="secretaria.png" data-role="secretaria" data-info="A secretaria cadastra alunos, organiza turmas e matrículas e registra a entrada e a saída dos estudantes.">Painel da secretaria</option>
+              <option value="professores.webp" data-role="professor" data-info="O professor escolhe uma turma para fazer a chamada, enviar recados e acompanhar as confirmações de leitura.">Sala do professor</option>
+              <option value="aluno.png" data-role="aluno" data-info="O aluno consulta as orientações do professor e confere a data de entrega de cada atividade.">Minhas atividades</option>
+              <option value="recados.webp" data-role="familia" data-info="Leia o recado da turma e confirme o recebimento. O professor vê quem já leu a mensagem.">Recados</option>
+              <option value="agenda.webp" data-role="familia" data-info="Veja a data, o horário e o local da feira de ciências ou da reunião de pais. Confirme sua presença pelo aplicativo.">Agenda</option>
+              <option value="atividades.webp" data-role="familia" data-info="Encontre a tarefa da turma, as orientações do professor e a data de entrega no mesmo lugar.">Atividades</option>
+              <option value="diario.webp" data-role="familia" data-info="Acompanhe o que aconteceu na sala de aula e veja o que o aluno precisa fazer em casa.">Diário</option>
+              <option value="notas.webp" data-role="familia" data-info="Escolha o bimestre para consultar as notas por disciplina, as faltas e a frequência do aluno.">Notas e faltas</option>
+              <option value="cardapio.webp" data-role="familia" data-info="Veja o almoço e o lanche de cada dia. Consulte também a próxima semana quando a escola publicar o cardápio.">Cardápio</option>
+              <option value="carteirinha.webp" data-role="familia" data-info="Abra a identificação do aluno, confira a validade e baixe a carteirinha no celular.">Carteirinha</option>
+            </select>
             <button class="round next" type="button" aria-label="Próxima tela"><svg class="ic i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
         </div>
       </div>
     </section>
-    <section class="steps" id="como-funciona" aria-labelledby="how-title">
+    <section class="steps" data-stage="1" id="como-funciona" aria-labelledby="how-title">
       <div class="wrap split">
         <div class="how">
-          <div class="kicker"><i></i>Como funciona</div>
-          <h2 id="how-title">Da escola até <span>a sua casa.</span></h2>
-          <div class="journey">
-            <details open name="journey">
-              <summary><span>01</span>A escola convida <svg class="ic i-chevron-down" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <p>A equipe cadastra a turma e envia um convite individual. Abra o link recebido e crie sua senha de acesso.</p>
-            </details>
-            <details name="journey">
-              <summary><span>02</span>O professor compartilha <svg class="ic i-chevron-down" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <p>O professor escolhe a turma, publica uma atividade e informa a data de entrega. Também pode enviar um recado individual.</p>
-            </details>
-            <details name="journey">
-              <summary><span>03</span>A família acompanha <svg class="ic i-chevron-down" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-              <p>Ao entrar no app, selecione o aluno para ver as novidades. Confira os prazos, confirme a leitura dos recados e converse com a equipe.</p>
-            </details>
+          <div class="kicker"><i></i>Matrículas online</div>
+          <h2 id="how-title">Da solicitação <span>ao primeiro acesso.</span></h2>
+          <div class="journey" role="group" aria-label="Etapas da matrícula">
+            <button type="button" aria-pressed="true"><span>1</span>A família solicita</button>
+            <button type="button" aria-pressed="false"><span>2</span>A escola aprova</button>
+            <button type="button" aria-pressed="false"><span>3</span>O acesso chega pelo WhatsApp</button>
           </div>
+          <div class="journey-info" aria-live="polite">
+            <p>Na tela de entrada, o responsável toca em “Matricular meu filho”, busca a escola, escolhe a série e envia os dados.</p>
+            <p hidden>A equipe confere os dados e o telefone do responsável, escolhe a turma e confirma a matrícula.</p>
+            <p hidden>Após a confirmação, o responsável recebe pelo WhatsApp os dados para entrar no EducWeb e acompanhar a vida escolar do aluno.</p>
+          </div>
+          <button type="button" class="enroll-play" aria-pressed="false">Ver animação</button>
         </div>
         <div class="campus" aria-hidden="true">
           <div class="school-light"></div>
+          <div class="enroll-status">
+            <div><b>Pedido de matrícula</b><span>Clara Nogueira · 5º ano</span></div>
+            <div hidden><b>Matrícula aprovada</b><span>Turma 5º A · Tarde</span></div>
+            <div hidden><svg class="ic"><use href="#i-whatsapp"/></svg><b>WhatsApp</b><span>Seu acesso chegou!</span></div>
+          </div>
           <i class="shine a"></i><i class="shine b"></i><i class="shine c"></i>
           <div class="school"><img alt="" src="assets/arte/escola.webp" width="1100" height="1100" loading="lazy"></div>
           <div class="school-plane"><div class="obj obj-plane"></div></div>
@@ -309,6 +324,93 @@
         </div>
       </div>
     </section>
+    <section class="wrap money-show" id="financeiro" aria-labelledby="money-title">
+      <div>
+        <div class="kicker"><i></i>Gestão financeira</div>
+        <h2 id="money-title">O caixa da escola <span>mês a mês.</span></h2>
+        <p>Compare entradas e saídas, confira os próximos vencimentos e acompanhe as contas a pagar e a receber.</p>
+        <p>Nos relatórios, filtre os lançamentos por centro de custos e consulte o resultado do período na DRE gerencial.</p>
+      </div>
+      <figure class="cash-panel">
+        <figcaption>Fluxo de caixa <span>Exemplo ilustrativo</span></figcaption>
+        <div class="months switches" role="group" aria-label="Mês do exemplo">
+          <button type="button" aria-pressed="false">Março</button>
+          <button type="button" aria-pressed="false">Abril</button>
+          <button type="button" aria-pressed="true">Maio</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="cash-summary"><span>Saldo no fim do mês <strong id="cash-end"></strong></span><span>Saldo inicial <b id="cash-start"></b></span></div>
+          <div class="bars" role="img"></div>
+          <div class="cash-totals"><span>Entradas <b id="cash-in"></b></span><span>Saídas <b id="cash-out"></b></span></div>
+          <div class="cash-due"><span>A receber <b id="cash-receive"></b></span><span>A pagar <b id="cash-pay"></b></span></div>
+        </div>
+      </figure>
+    </section>
+    <section class="wrap safeguards" id="seguranca" aria-labelledby="safety-title">
+      <div class="protection">
+        <div class="kicker"><i></i>Segurança dos dados</div>
+        <h2 id="safety-title">Cada pessoa com <span>o acesso certo.</span></h2>
+        <ul>
+          <li>Verificação em duas etapas para a direção e a equipe financeira.</li>
+          <li>A direção define os cargos e as páginas que cada membro da equipe pode consultar.</li>
+          <li>Os dados de cada escola ficam separados. A família acompanha apenas os alunos vinculados à sua conta.</li>
+        </ul>
+      </div>
+      <div class="shield" aria-hidden="true"><img width="1500" height="1200" loading="lazy" alt="" src="assets/arte/escudo.webp" draggable="false"></div>
+    </section>
+    <div class="wrap school-pair">
+      <section class="brand-demo" aria-labelledby="brand-title">
+        <div class="kicker"><i></i>Identidade da escola</div>
+        <h2 id="brand-title">A sua marca <span>no aplicativo.</span></h2>
+        <p>A direção e a secretaria podem trocar o logo que aparece para professores, alunos e famílias. Experimente aqui.</p>
+        <div class="sample-header">
+          <div><img alt="EducWeb" width="593" height="159" src="assets/educweb.png"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></div>
+          <div><img width="48" height="48" src="assets/arte/bosque.webp" id="example-logo" alt=""><strong id="example-name" dir="auto">Escola Bosque</strong><span>CN</span><b>Clara Nogueira<small>5º ano A</small></b></div>
+        </div>
+        <label for="brand-name">Nome da escola</label>
+        <input id="brand-name" type="text" maxlength="60" placeholder="Escola Bosque" autocomplete="off">
+        <div class="brand-tools">
+          <label class="logo-picker"><input type="file" id="brand-logo" accept="image/png,image/jpeg,image/webp" aria-describedby="brand-help">Escolher logo</label>
+          <button type="button" class="brand-reset">Restaurar exemplo</button>
+        </div>
+        <small id="brand-help" role="status">Prévia só neste navegador. PNG, JPG ou WebP de até 2 MB.</small>
+      </section>
+      <section class="permit-demo" aria-labelledby="permit-title">
+        <div class="kicker"><i></i>Entrada e saída</div>
+        <h2 id="permit-title">A família solicita. <span>A escola confirma.</span></h2>
+        <p>O responsável pede a mudança de horário pelo app e acompanha a resposta da escola. Veja um exemplo.</p>
+        <div class="switches permits" role="group" aria-label="Exemplo de autorização">
+          <button type="button" aria-pressed="true">Saída antecipada</button>
+          <button type="button" aria-pressed="false">Entrada tardia</button>
+        </div>
+        <div class="permit-stories" aria-live="polite">
+          <ol>
+            <li><b>Pedido da família</b>“Preciso buscar a Clara às 15h para uma consulta.”</li>
+            <li><b>Resposta da escola</b>“Saída autorizada. Traga seu documento para a retirada.”</li>
+            <li><b>Saída registrada às 15h02</b>A equipe confere o documento do responsável e registra a saída.</li>
+          </ol>
+          <ol hidden>
+            <li><b>Pedido da família</b>“A Clara tem um exame pela manhã. Ela pode entrar às 9h?”</li>
+            <li><b>Resposta da escola</b>“Entrada autorizada. Vamos avisar a equipe da portaria.”</li>
+            <li><b>Entrada registrada às 9h05</b>A equipe confirma a chegada e registra o horário de entrada no app.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+    <section class="wrap difference" aria-labelledby="difference-title">
+      <div class="kicker"><i></i>Antes e depois</div>
+      <h2 id="difference-title">O que muda <span>na rotina?</span></h2>
+      <table aria-labelledby="difference-title">
+        <thead><tr><th scope="col">Antes</th><th scope="col">Com o EducWeb</th></tr></thead>
+        <tbody>
+          <tr><td>Procurar respostas no grupo da turma.</td><td>Ver quem confirmou a leitura do recado.</td></tr>
+          <tr><td>Digitar os dados de cada ficha em papel.</td><td>Revisar os dados enviados pela família e aprovar a matrícula.</td></tr>
+          <tr><td>Conferir vencimentos em várias planilhas.</td><td>Consultar parcelas pagas e pendentes no mesmo painel.</td></tr>
+          <tr><td>Confirmar uma saída antecipada por telefone.</td><td>Consultar a autorização e registrar a hora da saída.</td></tr>
+        </tbody>
+      </table>
+      <a class="compare-demo" target="_blank" rel="noopener noreferrer">Agendar demonstração <svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+    </section>
     <section class="faq" id="duvidas" aria-labelledby="faq-title">
       <div class="wrap support">
         <div class="faq-intro">
@@ -339,6 +441,7 @@
       </div>
     </section>
   </main>
+  <a class="sales-chat" target="_blank" rel="noopener noreferrer" aria-label="Solicitar demonstração pelo WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Agendar demonstração</span></a>
   <footer>
     <div class="wrap foot">
       <a class="brand" href="#inicio"><img src="assets/educweb.png" width="593" height="159" alt="EducWeb Escolar, ir ao início"></a>
@@ -410,10 +513,10 @@ Agende uma demonstração do EducWeb Escolar!
   <dialog aria-label="Telas ampliadas do EducWeb" id="zoom">
     <div class="large">
       <button type="button" class="round close" aria-label="Fechar visualização" autofocus><svg class="ic i-x" aria-hidden="true"><use href="#i-x"/></svg></button>
-      <img src="assets/telas/recados.webp" width="780" height="1688" alt="Tela de Recados do EducWeb" loading="lazy" draggable="false">
+      <img src="assets/telas/financeiro.png" width="780" height="1688" alt="Tela de Mensalidades do EducWeb" loading="lazy" draggable="false">
       <div class="pager">
         <button type="button" class="round prev" aria-label="Tela anterior"><svg class="ic i-arrow-left" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-        <strong aria-live="polite">Recados</strong>
+        <strong aria-live="polite">Mensalidades</strong>
         <button type="button" class="round next" aria-label="Próxima tela"><svg class="ic i-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>

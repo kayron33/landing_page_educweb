@@ -14,17 +14,21 @@ do index.html. Se editar o roteiro, mantenha as duas cópias iguais.
 
 “Agendar demonstração” abre o WhatsApp no número +55 (19) 99693-0154.
 O visitante revisa e envia a mensagem. Para trocar o contato, edite o link
-da classe schedule-demo em index.html. O player usa o mesmo endereço.
+da classe schedule-demo em index.html. Os demais atalhos usam o mesmo endereço.
 
 Esta versão é uma prévia interna. A locução foi gerada no plano gratuito
 do ElevenLabs. Antes de publicar, substitua assets/filme/educweb.mp4 por
 uma versão com locução gerada sob licença comercial e confirme os direitos
 de uso da trilha. Atualize as legendas se o tempo da fala mudar.
 
-A capa mostra uma prévia ilustrativa. A galeria contém oito capturas do aplicativo
+A capa mostra uma prévia ilustrativa. A galeria contém 11 capturas do aplicativo
 com dados fictícios da Escola Bosque. Os textos, os links e as descrições da
 galeria estão em index.html. Se alterar os endereços das lojas, atualize também
 assets/iphone.svg e assets/android.svg, que contêm os QR Codes.
+
+O painel financeiro e os pedidos de entrada e saída usam dados de exemplo.
+A prévia do nome e do logo funciona no navegador, sem salvar nem enviar arquivos.
+A animação de matrícula é ilustrativa e não envia mensagens.
 
 As fontes Inter e Plus Jakarta Sans e os ícones Lucide e Tabler têm as licenças
 incluídas em assets. GSAP e ScrollTrigger são distribuídos com os avisos de licença

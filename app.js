@@ -35,10 +35,21 @@
   });
   mobileMenu.addEventListener('change', () => menuOpen(false));
 
+  const salesChat = $('.sales-chat');
+  function placeContact() {
+    const rect = salesChat.getBoundingClientRect();
+    if (!rect.width) return;
+    const covered = [rect.left + 5, rect.left + rect.width / 2].some(x =>
+      [rect.top + 5, rect.top + rect.height / 2, rect.bottom - 5].some(y =>
+        document.elementsFromPoint(x, y).some(el =>
+          !salesChat.contains(el) && el.closest('button,a,input,label,select,summary,video,.cash-panel'))));
+    salesChat.classList.toggle('obstructing', covered);
+  }
   let active = -1, pending = false;
   function trackSection() {
     pending = false;
     header.classList.toggle('scrolled', window.scrollY > 34);
+    placeContact();
     let at = 0;
     const mark = Math.min(innerHeight * .34, 270);
     sections.forEach((section,i) => { if (section.getBoundingClientRect().top <= mark) at = i; });
@@ -66,7 +77,9 @@
     }
   }
   const contact = $('.film-demo');
-  contact.href = $('.schedule-demo').href;
+  for (const link of $$('.film-demo, .sales-chat, .compare-demo')) {
+    link.href = $('.schedule-demo').href;
+  }
   film.controls = false;
   filmPlay.hidden = false;
   function playFilm() {
@@ -83,7 +96,7 @@
     film.play().catch(() => { /* Os controles nativos continuam disponíveis. */ });
   }
   filmPlay.addEventListener('click', playFilm);
-  $$('.film-demo, .schedule-demo').forEach(link => link.addEventListener('click', () => film.pause()));
+  $$('a[href^="https://wa.me/"]').forEach(link => link.addEventListener('click', () => film.pause()));
   if ('IntersectionObserver' in window) {
     const visibility = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting && !document.fullscreenElement && !document.pictureInPictureElement) film.pause();
@@ -96,9 +109,10 @@
 
   // A galeria e o visualizador ampliado compartilham a mesma seleção.
   const picks = $$('.picker button');
-  const pages = picks.map(button => ({
-    name:button.textContent.trim(), text:button.dataset.info,
-    image:'assets/telas/' + button.dataset.page + '.webp'
+  const view = $('.view-options');
+  const pages = [...view.options].map(option => ({
+    name:option.textContent.trim(), text:option.dataset.info, role:option.dataset.role,
+    image:'assets/telas/' + option.value
   }));
   const dialog = $('#zoom');
   const mainScreen = $('.current');
@@ -116,8 +130,8 @@
     const page = pages[index];
     const alt = 'Tela de ' + page.name + ' do EducWeb';
     const large = dialog.open;
-    picks.forEach((pick,i) => pick.setAttribute('aria-pressed',String(i === index)));
-    $('.count b').textContent = String(index + 1).padStart(2,'0');
+    picks.forEach(pick => pick.setAttribute('aria-pressed',String(pick.dataset.role === page.role)));
+    view.selectedIndex = index;
     $('h3',caption).textContent = page.name;
     $('p',caption).textContent = page.text;
     mainScreen.setAttribute('aria-label','Ampliar tela de ' + page.name);
@@ -138,25 +152,30 @@
     }
   }
   function change(direction) { select(current + direction,direction); }
-  picks.forEach((button,i) => button.addEventListener('click',()=>select(i)));
+  const chooseRole = button => select(pages.findIndex(page => page.role === button.dataset.role));
+  picks.forEach(button => button.addEventListener('click',()=>chooseRole(button)));
+  view.addEventListener('change',()=>select(view.selectedIndex));
   $$('.next,.right').forEach(el => el.addEventListener('click',()=>change(1)));
   $$('.prev,.left').forEach(el => el.addEventListener('click',()=>change(-1)));
   for (const region of [$('.tour'),dialog]) {
     region.addEventListener('keydown', event => {
-      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      if (event.target === view || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
       event.preventDefault();
-      change(event.key === 'ArrowLeft' ? -1 : 1);
-      if (picks.includes(event.target)) picks[current].focus({preventScroll:true});
+      const direction = event.key === 'ArrowLeft' ? -1 : 1;
+      if (!picks.includes(event.target)) return change(direction);
+      const button = picks[(picks.indexOf(event.target) + direction + picks.length) % picks.length];
+      chooseRole(button);
+      button.focus({preventScroll:true});
     });
   }
 
   // Os atalhos do telefone levam às capturas correspondentes.
   $('.handset').addEventListener('click',event=>{
     const tapped=event.target.closest('.shortcuts span, .cover, .notice, .dock span');
-    if (!tapped) { select(0); return; }
+    if (!tapped) { select(view.querySelector('[value="recados.webp"]').index); return; }
     const dest=tapped.matches('.cover') ? 'agenda' : tapped.matches('.notice') ? 'notas' : tapped.textContent.trim().toLowerCase();
-    const i=picks.findIndex(button=>button.dataset.page===dest);
-    select(i<0?0:i);
+    const i=pages.findIndex(page=>page.image.endsWith('/'+dest+'.webp'));
+    select(i<0?view.querySelector('[value="recados.webp"]').index:i);
   });
 
   function openScreen(){
@@ -227,6 +246,141 @@
       features[next].focus({preventScroll:true});
       showExample(next);
     });
+  });
+
+  function markChoice(buttons, index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
+
+  // A animação usa as mesmas etapas que o visitante pode escolher manualmente.
+  const steps = $$('.journey button');
+  const playSteps = $('.enroll-play');
+  const enrollment = $('.steps');
+  let timer;
+  function showStep(index) {
+    markChoice(steps, index);
+    enrollment.dataset.stage = index + 1;
+    for (const selector of ['.journey-info p', '.enroll-status > div']) {
+      $$(selector).forEach((item, i) => item.hidden = i !== index);
+    }
+    if (animate()) {
+      gsap.fromTo('.enroll-status', {rotationY:45, y:38, opacity:0, scale:.68},
+        {rotationY:0, y:0, opacity:1, scale:1, duration:.7, ease:'back.out(1.5)', overwrite:true});
+      gsap.fromTo('.school img', {y:10, rotation: index === 1 ? 3 : -3},
+        {y:0, rotation:0, duration:.8, ease:'power2.out', overwrite:true});
+    }
+  }
+  function stopSteps() {
+    clearTimeout(timer);
+    timer = null;
+    playSteps.textContent = 'Ver animação';
+    playSteps.setAttribute('aria-pressed','false');
+  }
+  function runStep(index) {
+    showStep(index);
+    if (index === steps.length - 1) return stopSteps();
+    playSteps.textContent = 'Parar animação';
+    playSteps.setAttribute('aria-pressed','true');
+    timer = setTimeout(() => runStep(index + 1), 3500);
+  }
+  steps.forEach((button, index) => button.addEventListener('click', () => {
+    stopSteps();
+    showStep(index);
+  }));
+  playSteps.addEventListener('click', () => {
+    if (timer) return stopSteps();
+    if (mobileMenu.matches) playSteps.scrollIntoView({block:'center'});
+    runStep(0);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSteps(); });
+
+  const permits = $$('.permits button');
+  permits.forEach((button, index) => button.addEventListener('click', () => {
+    markChoice(permits, index);
+    $$('.permit-stories ol').forEach((story, i) => story.hidden = i !== index);
+  }));
+
+  // Exemplo local. Os valores pendentes ficam fora do fluxo de caixa realizado.
+  const months = $$('.months button');
+  const ledger = [
+    {in:[9700,8200,4300,2400],out:[5500,7200,3400,2900],receive:3150,pay:1700},
+    {in:[11000,6200,5100,3400],out:[4600,9300,3500,2400],receive:2400,pay:1360},
+    {in:[12000,8400,5400,3600],out:[6800,7800,3800,2500],receive:1950,pay:1250}
+  ];
+  const reais = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  const sum = values => values.reduce((a,b) => a+b, 0);
+  const maxFlow = Math.max(...ledger.flatMap(month => [...month.in,...month.out]));
+  function showMoney(index) {
+    markChoice(months, index);
+    const data = ledger[index];
+    const start = ledger.slice(0,index).reduce((balance,m) => balance + sum(m.in) - sum(m.out), 5200);
+    const totals = {start, end:start+sum(data.in)-sum(data.out), in:sum(data.in), out:sum(data.out),
+      pay:data.pay, receive:data.receive};
+    for (const [key,value] of Object.entries(totals)) $('#cash-'+key).textContent = reais.format(value);
+    const bars = $('.bars');
+    const description = [];
+    bars.replaceChildren();
+    data.in.forEach((value,i) => {
+      const group = document.createElement('div');
+      const label = document.createElement('span');
+      label.textContent = ['1–7','8–14','15–21','22–fim'][i];
+      group.title = 'Dias '+label.textContent+', entradas de '+reais.format(value)+' e saídas de '+reais.format(data.out[i]);
+      description.push(group.title);
+      for (const amount of [value,data.out[i]]) {
+        const bar = document.createElement('i');
+        bar.style.height = (amount/maxFlow * 100)+'%';
+        group.append(bar);
+      }
+      group.append(label);
+      bars.append(group);
+    });
+    bars.setAttribute('aria-label',description.join('. '));
+  }
+  months.forEach((button, i) => button.addEventListener('click', () => showMoney(i)));
+  showMoney(2);
+
+  const nameInput = $('#brand-name');
+  const logoFile = $('#brand-logo');
+  const logo = $('#example-logo');
+  const defaultLogo = logo.src;
+  const help = $('#brand-help');
+  const hint = help.textContent;
+  function updateSchoolName() {
+    $('#example-name').textContent = nameInput.value.trim() || nameInput.placeholder;
+  }
+  nameInput.addEventListener('input', updateSchoolName);
+  function setLogo(src) {
+    if (logo.src.startsWith('blob:')) URL.revokeObjectURL(logo.src);
+    logo.src = src;
+  }
+  let version = 0;
+  logoFile.addEventListener('change', async () => {
+    const file = logoFile.files[0];
+    if (!file) return;
+    const id = ++version;
+    logoFile.value = '';
+    if (file.size > 2*1024*1024 || !['image/png','image/jpeg','image/webp'].includes(file.type)) {
+      help.textContent = 'Escolha uma imagem PNG, JPG ou WebP de até 2 MB.';
+      return;
+    }
+    const preview = new Image();
+    preview.src = URL.createObjectURL(file);
+    try {
+      await preview.decode();
+      if (version !== id) return URL.revokeObjectURL(preview.src);
+      setLogo(preview.src);
+      help.textContent = hint;
+    } catch {
+      URL.revokeObjectURL(preview.src);
+      if (version === id) help.textContent = 'Não foi possível abrir a imagem. Escolha outra.';
+    }
+  });
+  $('.brand-reset').addEventListener('click', () => {
+    version++;
+    nameInput.value = '';
+    updateSchoolName();
+    setLogo(defaultLogo);
+    help.textContent = hint;
   });
 
   // Os controles continuam funcionando mesmo sem a biblioteca de animação.
@@ -312,6 +466,7 @@
     });
     respond(hero,[follow,...objects]);
     respond($('#pagamentos'),[tilt($('.payment-art img'),[['rotationY',10],['rotationX',-7]])]);
+    respond($('#seguranca'),[tilt($('.shield img'),[['rotationY',12],['rotationX',-8]])]);
     respond(journey,[tilt($('.school'),[['rotationY',8],['rotationX',-6]])]);
     respond(assistant,[
       tilt($('.ai-robot'),[['rotationY',10],['rotationX',-8]]),
