@@ -311,6 +311,7 @@
       return tilt(obj,[['x',factor*10],['y',factor*8]]);
     });
     respond(hero,[follow,...objects]);
+    respond($('#pagamentos'),[tilt($('.payment-art img'),[['rotationY',10],['rotationX',-7]])]);
     respond(journey,[tilt($('.school'),[['rotationY',8],['rotationX',-6]])]);
     respond(assistant,[
       tilt($('.ai-robot'),[['rotationY',10],['rotationX',-8]]),
