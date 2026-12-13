@@ -11,12 +11,11 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <link rel="icon" type="image/png" href="./assets/educweb-emblema.png">
-  <link rel="preload" href="./assets/fontes/jakarta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/arte/objetos.webp" as="image">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=4">
   <script defer src="./assets/lib/gsap.min.js"></script>
   <script defer src="./assets/lib/ScrollTrigger.min.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=4"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -72,7 +71,13 @@
           <h1 id="intro"><span class="line one">Sua escola,</span>
             <span class="line two">sempre <span class="swash">perto.<svg viewBox="0 0 266 30" aria-hidden="true" preserveAspectRatio="none"><path d="M3 24 C60 6 178 -3 262 11 C183 6 74 15 3 24Z" fill="currentColor"/><path d="M4 24 Q110 -5 262 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></span>
           </h1>
-          <p>O EducWeb reúne recados, agenda, notas e atividades em um só app para famílias, alunos e professores.</p>
+          <p>Recados com IA, agenda, notas e atividades em um só aplicativo para a equipe escolar e as famílias.</p>
+          <div class="film-actions">
+            <a class="schedule-demo" href="https://wa.me/5519996930154?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20EducWeb%20Escolar%20para%20minha%20escola." target="_blank" rel="noopener noreferrer" aria-label="Agendar demonstração pelo WhatsApp">
+              Agendar demonstração
+              <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+            </a>
+          </div>
           <div class="stores"><a class="store iphone" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/br/app/educweb-escolar/id6840638022" aria-label="Baixar EducWeb Escolar para iPhone na App Store"><span class="badge"><svg class="ic i-apple" aria-hidden="true"><use href="#i-apple"/></svg><span class="store-title"><small>Baixar na</small><b>App Store</b></span></span></a>
           <a class="store android" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=br.com.educweb.escolar&amp;pcampaignid=web_share" aria-label="Baixar EducWeb Escolar para Android no Google Play"><span class="badge"><svg class="play" viewBox="0 0 32 36" aria-hidden="true"><path fill="#00d5ff" d="M2 1.4C1 2 1 3 1 4v28c0 1 .3 2 1.1 2.7L19.4 18Z"/><path fill="#fabc04" d="M19 18l5-5 6 3.4c1.5 1 1.5 2.5 0 3.4l-6.3 3.6Z"/><path fill="#ea4335" d="M2 34.6L19 17.7l5.2 5.4L5.3 34.6c-1.3.7-2.1.8-3.3 0Z"/><path fill="#34a853" d="M2 1.4C3 .6 4 1 5.2 1.6L24.1 13 19 18Z"/></svg><span class="store-title"><small>Disponível no</small><b>Google Play</b></span></span></a></div>
         </div>
@@ -123,8 +128,25 @@
           </div>
         </div>
       </div>
-      <a href="#aplicativo" aria-label="Conhecer as telas do aplicativo" class="more"><svg class="ic i-arrow-down" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <a href="#filme" aria-label="Ir ao vídeo de apresentação" class="more"><svg class="ic i-arrow-down" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
       <svg viewBox="0 0 1440 130" class="wave" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5f8ff" d="M0 51Q353 157 753 90C1033 42 1218 -12 1440 47V130H0Z"/></svg>
+    </section>
+    <section class="wrap film-section" id="filme" aria-labelledby="film-title">
+      <h2 id="film-title">O EducWeb <span>em ação.</span></h2>
+      <div class="film-shell">
+        <video id="school-film" controls playsinline preload="none" width="1920" height="1080" poster="assets/filme/capa.jpg?v=3" aria-label="Filme de apresentação do EducWeb Escolar">
+          <source src="assets/filme/educweb.mp4?v=3" type="video/mp4">
+          <track kind="captions" label="Português (Brasil)" srclang="pt-BR" src="assets/filme/educweb.vtt?v=3">
+          <a href="assets/filme/educweb.mp4?v=3">Abrir o vídeo em MP4</a>
+        </video>
+        <button type="button" class="film-play" hidden aria-label="Assistir à apresentação do EducWeb, 45 segundos" aria-controls="school-film">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6a2 2 0 0 1 3-1.7l16 10a2 2 0 0 1 0 3.4l-16 10A2 2 0 0 1 9 26Z" fill="currentColor"/></svg>
+          <span aria-hidden="true">0:45</span>
+        </button>
+      </div>
+      <a class="film-demo" target="_blank" rel="noopener noreferrer" aria-label="Agendar demonstração pelo WhatsApp">
+        Agendar demonstração <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+      </a>
     </section>
     <section class="showcase" id="aplicativo" aria-labelledby="app-title">
       <div class="wrap tour">
@@ -310,6 +332,65 @@
       <a class="round" href="#inicio" aria-label="Voltar ao início"><svg class="ic i-arrow-up" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
     </div>
   </footer>
+  <script type="text/vtt" id="legendas-locais">WEBVTT
+
+00:00:00.260 --> 00:00:02.720 line:3%
+Quanto tempo a sua equipe gasta procurando informações
+
+00:00:02.720 --> 00:00:05.320 line:3%
+em planilhas e grupos de mensagens?
+
+00:00:05.680 --> 00:00:07.230 line:3%
+Com o EducWeb Escolar,
+
+00:00:07.230 --> 00:00:10.170 line:3%
+sua escola reúne gestão e comunicação
+
+00:00:10.170 --> 00:00:11.740 line:3%
+em um só aplicativo.
+
+00:00:12.050 --> 00:00:14.980 line:3%
+A secretaria organiza matrículas e turmas.
+
+00:00:15.140 --> 00:00:16.950 line:3%
+O professor faz a chamada,
+
+00:00:16.950 --> 00:00:19.400 line:3%
+lança notas e publica atividades.
+
+00:00:19.590 --> 00:00:22.290 line:3%
+E o aluno sabe o que entregar e quando.
+
+00:00:22.590 --> 00:00:24.260 line:3%
+Com inteligência artificial,
+
+00:00:24.260 --> 00:00:26.100 line:3%
+um título vira um recado.
+
+00:00:26.140 --> 00:00:27.990 line:3%
+É só revisar e enviar.
+
+00:00:28.250 --> 00:00:30.840 line:3%
+A família acompanha o boletim pelo celular,
+
+00:00:30.840 --> 00:00:33.510 line:3%
+e a escola sabe quem leu cada aviso.
+
+00:00:33.630 --> 00:00:35.390 line:3%
+A direção acompanha tudo,
+
+00:00:35.390 --> 00:00:37.620 line:3%
+da frequência às mensalidades.
+
+00:00:37.750 --> 00:00:39.090 line:3%
+Menos retrabalho.
+
+00:00:39.090 --> 00:00:40.680 line:3%
+Mais tempo pra educar.
+
+00:00:40.780 --> 00:00:43.930 line:3%
+Agende uma demonstração do EducWeb Escolar!
+</script>
   <dialog aria-label="Telas ampliadas do EducWeb" id="zoom">
     <div class="large">
       <button type="button" class="round close" aria-label="Fechar visualização" autofocus><svg class="ic i-x" aria-hidden="true"><use href="#i-x"/></svg></button>

@@ -55,6 +55,45 @@
   window.addEventListener('pageshow',update);
   trackSection();
 
+  const film = $('#school-film');
+  const filmPlay = $('.film-play');
+  // Quando o site é aberto do disco, o navegador pode bloquear a leitura do VTT.
+  if (location.protocol === 'file:') {
+    const captions = $('#legendas-locais');
+    const track = film.querySelector('track');
+    if (captions && track) {
+      track.src = URL.createObjectURL(new Blob([captions.textContent], {type: 'text/vtt'}));
+    }
+  }
+  const contact = $('.film-demo');
+  contact.href = $('.schedule-demo').href;
+  film.controls = false;
+  filmPlay.hidden = false;
+  function playFilm() {
+    const bounds = film.getBoundingClientRect();
+    const headerBottom = header.getBoundingClientRect().bottom;
+    if (bounds.top < headerBottom || bounds.bottom > innerHeight) {
+      const section = $('#filme');
+      const target = section.offsetHeight + headerBottom + 24 > innerHeight ? film : section;
+      target.scrollIntoView({block:'center', behavior:'instant'});
+    }
+    filmPlay.hidden = true;
+    film.controls = true;
+    film.focus({preventScroll:true});
+    film.play().catch(() => { /* Os controles nativos continuam disponíveis. */ });
+  }
+  filmPlay.addEventListener('click', playFilm);
+  $$('.film-demo, .schedule-demo').forEach(link => link.addEventListener('click', () => film.pause()));
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !document.fullscreenElement && !document.pictureInPictureElement) film.pause();
+    });
+    visibility.observe(film);
+  }
+  film.addEventListener('ended', () => {
+    if (animate()) gsap.fromTo(contact, {scale:.97}, {scale:1, duration:.55, ease:'back.out(3)'});
+  });
+
   // A galeria e o visualizador ampliado compartilham a mesma seleção.
   const picks = $$('.picker button');
   const pages = picks.map(button => ({

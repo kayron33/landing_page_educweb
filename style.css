@@ -73,6 +73,45 @@ h1{font-weight:780;font-size:clamp(54px,5.94vw,91px);line-height:1.07;letter-spa
 .store-title b{font-size:1.3em;line-height:1.1;font-weight:675;letter-spacing:-.05em;white-space:nowrap}
 .store:hover {transform:translateY(-4px) scale(1.025);box-shadow:0 16px 26px -8px #02154840}
 .store:active {transform:scale(.975)}
+
+/* Apresentação para as escolas */
+.film-actions,.schedule-demo,.film-demo{display:flex;align-items:center}
+.film-actions{gap:clamp(16px,1.6vw,27px);flex-wrap:wrap;margin:0 0 27px;font:700 clamp(14px,1.13vw,18px)/1.25 Jakarta,Inter,sans-serif;letter-spacing:-.024em}
+.schedule-demo,.film-demo{min-height:46px;justify-content:center;gap:9px;border-radius:99px;transition:background .2s,color .2s}
+
+.schedule-demo{color:#97f4ff}
+
+.schedule-demo:hover{color:white}
+.film-section{display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(18px,2vw,30px);margin-top:clamp(32px,4vw,70px);max-width:1080px;max-width:clamp(540px,calc((100svh - 224px)*16/9),1080px)}
+.film-section h2{font-size:clamp(32px,3.4vw,52px)}
+.film-demo{background:var(--cobalt);padding:12px 22px;font:750 16px Jakarta,sans-serif;letter-spacing:-.02em;color:white}
+.film-demo:hover{background:#0734bf}
+.film-shell{position:relative;isolation:isolate;grid-column:1/-1;grid-row:2;border-radius:clamp(18px,2.5vw,34px);overflow:hidden;box-shadow:0 0 0 5px white,0 22px 55px -16px #103da94d}
+.film-shell:has(:focus-visible){outline:3px solid #ffb82a;outline-offset:5px}
+.film-play{position:absolute;inset:0;width:100%;height:100%;color:#113fbf;container-type:inline-size}
+.film-play svg{position:absolute;left:51%;top:50%;transform:translate(-50%,-50%);width:clamp(40px,10%,92px);aspect-ratio:1;border-radius:50%;background:white;border:clamp(10px,2.6cqw,24px) solid white;box-shadow:0 0 0 6px #fff3,0 9px 24px #001a6145;transition:transform .22s}
+.film-play:hover svg{transform:translate(-50%,-50%) scale(1.07)}
+.film-play span{position:absolute;bottom:5%;right:3%;padding:.24em .7em;border-radius:99px;background:#031543d9;color:white;font:650 clamp(12px,1.2vw,16px)/1.4 Inter,sans-serif}
+#school-film{display:block;aspect-ratio:16/9;width:100%;height:auto;background:#051e7f;object-fit:contain}
+#school-film:fullscreen{height:100%;border-radius:0;background:black}
+@media(max-width:770px), (max-height:620px){
+  .film-section{grid-template-columns:1fr;justify-items:center;gap:22px}
+  .film-section h2{font-size:clamp(27px,7.5vw,40px);text-align:center}
+  .film-shell{width:100%;box-shadow:0 0 0 3px white,0 14px 32px -12px #103da94d}
+  .film-demo{font-size:15px}
+}
+@media(max-height:620px) and (orientation:landscape){
+  .film-section{max-width:calc((100svh - 120px)*16/9)}
+  .film-section h2{font-size:clamp(24px,3.6vw,32px)}
+}
+@media(max-width:1050px){.film-actions{gap:12px;font-size:14px}}
+@media(max-width:770px){.film-actions{justify-content:center;margin-bottom:20px;gap:14px 18px}}
+@media(max-width:455px){
+  .film-actions{font-size:13px;gap:5px 11px}
+  .schedule-demo{gap:5px}
+  
+  
+}
 .more{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(55px,7.7vh,84px);color:white;border:1px solid #ffffff6b;background:#ffffff0b;border-radius:50%;width:46px;height:46px;z-index:3;transition:background .2s,margin-bottom .25s}
 .more:hover {background:#ffffff30;margin-bottom:-4px}
 .more .ic{height:21px;width:21px}

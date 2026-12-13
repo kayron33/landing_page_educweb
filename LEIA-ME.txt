@@ -3,11 +3,23 @@ Página de apresentação
 
 Abra index.html no navegador. Mantenha assets, style.css e app.js na mesma pasta.
 O site funciona sem instalação e sem acesso ao banco de dados do EducWeb. Os
-botões das lojas, o suporte e a política de privacidade precisam de internet.
+botões das lojas, o WhatsApp, o suporte e a política de privacidade precisam de internet.
 
-Para publicar, envie o conteúdo desta pasta para uma hospedagem de site estático,
-em um endereço separado do acesso ao sistema escolar. Use index.html como
-página inicial. Os caminhos locais também funcionam em subpastas.
+O vídeo de 45 segundos aparece logo após a abertura, antes da galeria.
+Clique na capa para assistir. Ao sair da tela, o vídeo pausa.
+O arquivo MP4, a capa e as legendas em português ficam em assets/filme.
+O site usa educweb.vtt por HTTP ou HTTPS.
+Para a visualização local, há uma cópia das legendas no bloco legendas-locais
+do index.html. Se editar o roteiro, mantenha as duas cópias iguais.
+
+“Agendar demonstração” abre o WhatsApp no número +55 (19) 99693-0154.
+O visitante revisa e envia a mensagem. Para trocar o contato, edite o link
+da classe schedule-demo em index.html. O player usa o mesmo endereço.
+
+Esta versão é uma prévia interna. A locução foi gerada no plano gratuito
+do ElevenLabs. Antes de publicar, substitua assets/filme/educweb.mp4 por
+uma versão com locução gerada sob licença comercial e confirme os direitos
+de uso da trilha. Atualize as legendas se o tempo da fala mudar.
 
 A capa mostra uma prévia ilustrativa. A galeria contém oito capturas do aplicativo
 com dados fictícios da Escola Bosque. Os textos, os links e as descrições da
