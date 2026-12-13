@@ -743,6 +743,12 @@ footer{background:#061845;color:#eef4ff;font-size:15px}
 .protection ul{list-style:none;display:grid;gap:14px;margin:28px 0 0;padding:0}
 .protection li{color:#eef7ff;display:flex;gap:14px;font-size:clamp(16px,1.19vw,18px);line-height:1.5}
 .protection li:before{content:"✓";margin-top:2px;display:grid;place-items:center;background:var(--ice);color:#092986;border-radius:50%;flex:none;width:23px;height:23px;font-weight:850;font-size:14px}
+.privacy-mark{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;margin-top:24px;min-height:44px;
+  padding:8px 14px;border:1px solid #b8edff52;border-radius:24px;background:#06184538;font-size:13px;color:#eef7ff}
+.privacy-mark strong{color:var(--ice);font-size:14px;letter-spacing:.05em}
+.privacy-mark span{padding-left:10px;border-left:1px solid #b8edff52;line-height:1.4}
+.privacy-mark .ic:first-child{color:var(--ice);width:21px;height:21px;stroke-width:1.6}
+.privacy-mark:hover{background:#06184570;border-color:var(--ice)}
 .shield{perspective:1100px}
 .shield img{width:100%;filter:drop-shadow(0 23px 20px #031d7959)}
 .school-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,34px);margin-top:clamp(20px,2.4vw,34px)}
@@ -831,6 +837,7 @@ footer .foot{padding-right:54px}
   .money-show{padding:54px 0}
   .cash-panel{width:100%;max-width:500px;justify-self:center;border-radius:26px}
   .safeguards{padding:36px 6% 20px;gap:10px}
+  .privacy-mark{margin:20px auto 0;padding-inline:10px;gap:6px}
   .shield{width:min(96%,320px);margin-inline:auto}
   .school-pair{gap:22px}
   .school-pair section{padding:32px 6%}
